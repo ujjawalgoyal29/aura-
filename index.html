@@ -1,0 +1,2716 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura's Coffee Café | Paws • Coffee • Happiness — Muzaffarnagar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              DEFAULT: '#2C1A12',
+              light: '#3E261B',
+              dark: '#1D100B',
+            },
+            latte: {
+              DEFAULT: '#F8F3EC',
+              dark: '#EFE6D8',
+              card: '#FFFDF9',
+            },
+            caramel: {
+              DEFAULT: '#C68B59',
+              light: '#D9A679',
+              dark: '#A86F3E',
+            },
+            sage: {
+              DEFAULT: '#3D5A45',
+              light: '#E8F0EA',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(44, 26, 18, 0.08)',
+            'card': '0 4px 20px -2px rgba(44, 26, 18, 0.06)',
+            'float': '0 12px 35px -5px rgba(44, 26, 18, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F8F3EC;
+      color: #2C1A12;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .glass-nav {
+      background: rgba(248, 243, 236, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-caramel selection:text-white pb-24 md:pb-0">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="fixed top-20 right-4 z-[80] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-espresso/10 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-2.5 flex items-center justify-between gap-3">
+      <!-- Brand Logo with Exact Aura's Coffee Café Circular Emblem -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div id="nav-logo-slot" class="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#F6EFE4] shadow-md group-hover:scale-105 transition-transform overflow-hidden shrink-0 flex items-center justify-center">
+          <!-- Rendered cleanly by renderBrandLogos() -->
+        </div>
+        <div>
+          <span class="font-serif font-bold text-lg sm:text-xl tracking-tight text-espresso block leading-none">
+            aura’s <span class="text-caramel text-sm sm:text-base uppercase tracking-widest font-sans font-bold">Coffee Café</span>
+          </span>
+          <span class="text-[10px] sm:text-[11px] text-espresso/70 font-semibold tracking-wider flex items-center gap-1 mt-1">
+            • PAWS. COFFEE. HAPPINESS.
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-espresso/80">
+        <a href="#menu-section" class="hover:text-caramel transition-colors">Full Menu (102 Items)</a>
+        <a href="#experience-section" class="hover:text-caramel transition-colors">Café Vibe</a>
+        <a href="#location-section" class="hover:text-caramel transition-colors">Link Road, Gandhi Colony</a>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Direct Call Button -->
+        <a href="tel:+919917979900" title="Call +91 99179 79900"
+          class="hidden lg:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/80 hover:bg-espresso hover:text-white text-espresso border border-espresso/15 text-xs font-semibold transition-all">
+          <i class="fa-solid fa-phone text-caramel"></i>
+          <span>+91 99179 79900</span>
+        </a>
+
+        <!-- Menu Manager Trigger -->
+        <button onclick="openMenuManagerModal()" title="Manage Menu Items & Prices"
+          class="p-2.5 rounded-xl bg-latte-dark/80 hover:bg-espresso hover:text-white text-espresso/80 transition-all text-sm"
+          aria-label="Manage Menu">
+          <i class="fa-solid fa-pen-to-square"></i>
+        </button>
+
+        <!-- Owner WhatsApp Number Config Trigger -->
+        <button onclick="openSettingsModal()" title="Configure Cafe WhatsApp Number"
+          class="p-2.5 rounded-xl bg-latte-dark/80 hover:bg-espresso hover:text-white text-espresso/80 transition-all text-sm"
+          aria-label="Cafe WhatsApp Settings">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+
+        <!-- Cart Button -->
+        <button onclick="toggleCartDrawer(true)"
+          class="relative flex items-center gap-2.5 bg-espresso hover:bg-espresso-light text-white px-4 py-2.5 rounded-2xl font-semibold text-sm shadow-soft transition-all active:scale-95">
+          <i class="fa-solid fa-bag-shopping text-caramel-light"></i>
+          <span class="hidden sm:inline">Your Order</span>
+          <span id="header-cart-count"
+            class="bg-caramel text-white text-xs font-bold px-2 py-0.5 rounded-full min-w-[22px] text-center">
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden pt-6 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-18">
+    <!-- Decorative ambient circles -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-caramel/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-40 -left-24 w-72 h-72 bg-sage/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Hero Left Content -->
+        <div class="lg:col-span-7 space-y-5 animate-fade-up">
+          <!-- Open/Closed Live Pill & Location -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="store-status-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sage-light text-sage border border-sage/20">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span id="store-status-text">Open Today: 10:00 AM – 11:00 PM</span>
+            </span>
+            <a href="https://maps.app.goo.gl/P4evXB1raqKmHJ5X7" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/90 hover:bg-caramel hover:text-white text-espresso/85 border border-espresso/10 transition-colors">
+              <i class="fa-solid fa-map-pin text-caramel"></i> Link Road, Near Alpha Fit Gym, Gandhi Colony
+            </a>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso leading-[1.12] tracking-tight">
+            “Sip the Aura. <span class="italic text-caramel">Savor the Moment.</span>”
+          </h1>
+
+          <p class="text-base sm:text-lg text-espresso/75 max-w-xl leading-relaxed">
+            Welcome to <strong class="text-espresso font-semibold">Aura's Coffee Café</strong> on Link Road, Gandhi Colony, Muzaffarnagar. Explore our complete menu of Wap Cream Cold Coffees, Thick Shakes, Momos, Kulhad &amp; Supreme Pizzas, Burgers, Wraps, Pasta &amp; Maggi—and order straight on WhatsApp (<strong class="text-espresso font-semibold">+91 99179 79900</strong>).
+          </p>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#menu-section"
+              class="inline-flex items-center gap-2.5 bg-espresso hover:bg-espresso-light text-white font-semibold px-5 sm:px-6 py-3.5 rounded-2xl shadow-soft transition-all active:scale-95">
+              <span>Explore Full Menu</span>
+              <i class="fa-solid fa-arrow-down text-xs text-caramel-light"></i>
+            </a>
+            <button onclick="openQuickWhatsAppChat()"
+              class="inline-flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold px-5 sm:px-6 py-3.5 rounded-2xl shadow-soft transition-all active:scale-95">
+              <i class="fa-brands fa-whatsapp text-xl"></i>
+              <span>Order on WhatsApp</span>
+            </button>
+            <a href="https://maps.app.goo.gl/P4evXB1raqKmHJ5X7" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 bg-white hover:bg-latte-dark text-espresso font-semibold px-4 sm:px-5 py-3.5 rounded-2xl border border-espresso/15 shadow-xs transition-all active:scale-95">
+              <i class="fa-solid fa-diamond-turn-right text-caramel"></i>
+              <span>Google Maps</span>
+            </a>
+          </div>
+
+          <!-- Social & Delivery Partner Pills -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="https://instagram.com/aura.s_coffeecafe" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border border-espresso/10 text-xs font-semibold text-espresso hover:border-caramel transition-colors">
+              <i class="fa-brands fa-instagram text-pink-600 text-sm"></i>
+              <span>@aura.s_coffeecafe</span>
+            </a>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FC8019]/10 text-[#FC8019] text-xs font-bold border border-[#FC8019]/20">
+              <i class="fa-solid fa-bag-shopping"></i> Also on Swiggy
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E23744]/10 text-[#E23744] text-xs font-bold border border-[#E23744]/20">
+              <i class="fa-solid fa-utensils"></i> Also on Zomato
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero Right Brand Emblem & Signature Card -->
+        <div class="lg:col-span-5 relative animate-fade-up" style="animation-delay: 0.1s;">
+          <div class="bg-latte-card rounded-3xl p-6 sm:p-8 border-2 border-espresso/15 shadow-2xl text-center relative overflow-hidden">
+            <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#2C1A12 1px, transparent 1px); background-size: 16px 16px;"></div>
+
+            <!-- Large Circular Emblem Logo matching Uploaded Brand Artwork -->
+            <div id="hero-logo-slot" class="w-56 h-56 sm:w-64 sm:h-64 mx-auto rounded-full bg-[#F6EFE4] shadow-[0_14px_34px_rgba(44,26,18,0.18)] overflow-hidden relative z-10 flex items-center justify-center">
+              <!-- Rendered cleanly by renderBrandLogos() -->
+            </div>
+
+            <!-- Featured Menu Combo Quick Add -->
+            <div class="mt-5 bg-white p-3.5 rounded-2xl border border-espresso/10 shadow-sm flex items-center justify-between gap-3 text-left relative z-10">
+              <div class="flex items-center gap-3 min-w-0">
+                <img
+                  src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=200&q=80"
+                  onerror="this.src='https://placehold.co/100x100/C68B59/FFFFFF?text=Cold+Coffee'"
+                  alt="Wap Cream Coffee with Ice Cream"
+                  class="w-12 h-12 rounded-xl object-cover shrink-0"
+                />
+                <div class="min-w-0">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-caramel">Café Bestseller</span>
+                  <h3 class="font-bold text-sm text-espresso truncate">Wap Cream Coffee + Ice Cream</h3>
+                  <p class="text-xs text-espresso/70">Small ₹129 • Large ₹199</p>
+                </div>
+              </div>
+              <button onclick="openCustomizeModal(7)"
+                class="bg-espresso hover:bg-caramel text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl transition-colors shrink-0">
+                + Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Interactive E-Commerce Menu Section -->
+  <section id="menu-section" class="py-10 sm:py-16 bg-white/60 border-y border-espresso/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading & Search/Filters -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-caramel">Complete 102-Item Menu &amp; Rates</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Aura's Full Café Catalog</h2>
+        </div>
+
+        <!-- Search, Sort & Quick Filter Toggles -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+          <div class="relative flex-1 sm:w-64">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-espresso/40 text-sm"></i>
+            <input
+              type="text"
+              id="menu-search"
+              oninput="handleSearch(this.value)"
+              placeholder="Search momos, pizza, shake, maggi..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-caramel focus:ring-2 focus:ring-caramel/20 transition-all"
+            />
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="filter-bestseller" onclick="toggleQuickFilter('bestseller')"
+              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold border border-espresso/15 bg-white text-espresso/80 hover:border-caramel transition-all">
+              <i class="fa-solid fa-fire text-caramel"></i> Bestsellers
+            </button>
+
+            <select id="menu-sort" onchange="handleSort(this.value)"
+              class="px-3.5 py-2.5 rounded-2xl text-xs font-semibold border border-espresso/15 bg-white text-espresso/85 focus:outline-none focus:border-caramel">
+              <option value="default">Menu Order</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Category Quick-Jump & Filter Bar -->
+      <div class="sticky top-[68px] z-30 bg-latte/95 backdrop-blur-md py-2.5 -mx-4 px-4 sm:mx-0 sm:px-3 sm:rounded-2xl border-y sm:border border-espresso/10 mb-5 shadow-xs">
+        <div class="flex items-center justify-between gap-2 mb-2 px-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-espresso/60">
+            <i class="fa-solid fa-compass text-caramel mr-1"></i> Quick Jump to Category (Click to Jump, or Filter)
+          </span>
+          <div class="flex items-center gap-2">
+            <button id="btn-show-all-sections" onclick="selectCategory('all')"
+              class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-espresso text-white">
+              Show All 16 Categories
+            </button>
+          </div>
+        </div>
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Active Category Count & Add-on Notice Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-espresso/70 bg-latte/90 px-4 py-3 rounded-2xl border border-espresso/10 mb-7">
+        <span id="menu-results-count" class="font-bold text-espresso">Showing all 102 items across 16 categories</span>
+        <span class="font-medium">
+          <strong class="text-caramel-dark">ADD ONE (Any Dish):</strong> Extra Dip (₹10) • Extra Toppings (₹20) • Extra Cheese (₹20) • Add on cheese slice (₹20)
+        </span>
+      </div>
+
+      <!-- Categorized Full Menu Container (Renders all 16 sections simultaneously by default) -->
+      <div id="menu-sections-container" class="space-y-12">
+        <!-- Category Sections rendered dynamically -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="empty-menu-state" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-espresso/10">
+        <div class="w-16 h-16 rounded-2xl bg-latte text-caramel flex items-center justify-center mx-auto mb-4 text-2xl">
+          <i class="fa-solid fa-mug-saucer"></i>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-espresso">No matching items found</h3>
+        <p class="text-sm text-espresso/65 mt-1 max-w-md mx-auto">Try clearing your search term or switching back to "Show All 16 Categories" to explore our full catalog.</p>
+        <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-espresso text-white text-sm font-semibold hover:bg-caramel transition-colors">
+          Show All 102 Items
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Café Experience & Highlights Section -->
+  <section id="experience-section" class="py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-caramel">Paws • Coffee • Happiness</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Why Gandhi Colony Loves Aura's</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-latte-card p-6 rounded-3xl border border-espresso/10 shadow-card">
+          <div class="w-12 h-12 rounded-2xl bg-caramel/15 text-caramel flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-mug-hot"></i>
+          </div>
+          <h3 class="font-serif font-bold text-lg text-espresso">Wap Cream &amp; Kulhad Specials</h3>
+          <p class="text-sm text-espresso/70 mt-1.5 leading-relaxed">From ₹39 Maska Bun &amp; ₹49 Kulhad Chai to signature Wap Cream Hazelnut Cold Coffee &amp; Kulhad Pizzas.</p>
+        </div>
+
+        <div class="bg-latte-card p-6 rounded-3xl border border-espresso/10 shadow-card">
+          <div class="w-12 h-12 rounded-2xl bg-sage/15 text-sage flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <h3 class="font-serif font-bold text-lg text-espresso">85+ Fresh Fast Food Items</h3>
+          <p class="text-sm text-espresso/70 mt-1.5 leading-relaxed">Steamed &amp; Kurkure Momos, Supreme Pizzas, Tacos, Garlic Bread, Noodles, Chilli Potato &amp; 8 flavors of Maggi.</p>
+        </div>
+
+        <div class="bg-latte-card p-6 rounded-3xl border border-espresso/10 shadow-card">
+          <div class="w-12 h-12 rounded-2xl bg-caramel/15 text-caramel flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-dumbbell"></i>
+          </div>
+          <h3 class="font-serif font-bold text-lg text-espresso">Protein Shakes &amp; Sandwiches</h3>
+          <p class="text-sm text-espresso/70 mt-1.5 leading-relaxed">Right near Alpha Fit Gym on Link Road—refuel with our Protein Shake (₹169) and Protein Sandwich (₹149).</p>
+        </div>
+
+        <div class="bg-latte-card p-6 rounded-3xl border border-espresso/10 shadow-card">
+          <div class="w-12 h-12 rounded-2xl bg-sage/15 text-sage flex items-center justify-center text-xl mb-4">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <h3 class="font-serif font-bold text-lg text-espresso">Direct WhatsApp Ordering</h3>
+          <p class="text-sm text-espresso/70 mt-1.5 leading-relaxed">Zero platform markup—build your itemized cart and send directly to +91 99179 79900.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Google Maps Section -->
+  <section id="location-section" class="py-12 sm:py-16 bg-espresso text-latte">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Address & Store Details -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-caramel-light">Visit Our Café</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Aura's Coffee Café</h2>
+            <p class="text-xs text-caramel-light font-semibold tracking-wider mt-1">PAWS • COFFEE • HAPPINESS</p>
+          </div>
+
+          <div class="space-y-4 text-sm text-latte/85">
+            <div class="flex items-start gap-3.5 bg-white/5 p-4 rounded-2xl border border-white/10">
+              <i class="fa-solid fa-location-dot text-caramel-light text-lg mt-0.5"></i>
+              <div>
+                <p class="font-semibold text-white">Store Address</p>
+                <p class="mt-0.5 leading-relaxed">Link Road, Near Alpha Fit Gym, Gandhi Colony, Muzaffarnagar, Uttar Pradesh 251001 (FPF9+HW7)</p>
+                <a href="https://maps.app.goo.gl/P4evXB1raqKmHJ5X7" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold text-caramel-light hover:underline mt-1.5">
+                  <span>Open Exact Pin on Google Maps</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 bg-white/5 p-4 rounded-2xl border border-white/10">
+              <i class="fa-brands fa-whatsapp text-[#25D366] text-lg mt-0.5"></i>
+              <div>
+                <p class="font-semibold text-white">Order Lines (Call &amp; WhatsApp)</p>
+                <div class="flex flex-wrap items-center gap-2.5 mt-1">
+                  <a href="tel:+919917979900" id="display-cafe-phone" class="font-bold text-white hover:text-caramel-light transition-colors">+91 99179 79900</a>
+                  <span class="text-white/30">•</span>
+                  <a href="tel:+919897279900" class="text-latte/85 hover:text-caramel-light transition-colors">9897279900</a>
+                </div>
+                <button onclick="openQuickWhatsAppChat()" class="text-xs font-semibold text-[#25D366] hover:underline mt-1 inline-block">
+                  Chat on WhatsApp Now →
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 bg-white/5 p-4 rounded-2xl border border-white/10">
+              <i class="fa-brands fa-instagram text-pink-400 text-lg mt-0.5"></i>
+              <div>
+                <p class="font-semibold text-white">Follow Us &amp; Delivery Partners</p>
+                <p class="mt-0.5">
+                  Instagram: <a href="https://instagram.com/aura.s_coffeecafe" target="_blank" rel="noopener noreferrer" class="text-caramel-light font-semibold hover:underline">@aura.s_coffeecafe</a>
+                </p>
+                <p class="text-xs text-latte/70 mt-1">Also available for delivery on <strong>Swiggy</strong> &amp; <strong>Zomato</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="https://maps.app.goo.gl/P4evXB1raqKmHJ5X7"
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 bg-caramel hover:bg-caramel-dark text-white font-semibold px-5 py-3 rounded-2xl text-sm transition-colors">
+              <i class="fa-solid fa-diamond-turn-right"></i>
+              <span>Get Directions</span>
+            </a>
+            <a href="tel:+919917979900"
+              class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-3 rounded-2xl text-sm border border-white/15 transition-colors">
+              <i class="fa-solid fa-phone text-caramel-light"></i>
+              <span>Call +91 99179 79900</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Map Embed -->
+        <div class="lg:col-span-7">
+          <div class="rounded-3xl overflow-hidden border-4 border-white/10 shadow-2xl h-80 sm:h-96 bg-espresso-dark relative">
+            <iframe
+              title="Aura's Coffee Cafe Location Map - Link Road, Gandhi Colony, Muzaffarnagar"
+              src="https://maps.google.com/maps?q=FPF9%2BHW7%2C%20Gandhi%20Colony%2C%20Muzaffarnagar%2C%20Uttar%20Pradesh%20251001&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-espresso-dark text-latte/75 py-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 text-center md:text-left">
+        <div id="footer-logo-slot" class="w-10 h-10 rounded-full bg-[#F6EFE4] shadow-sm overflow-hidden shrink-0 flex items-center justify-center"></div>
+        <span class="font-serif font-bold text-base text-white">aura’s COFFEE CAFÉ</span>
+        <span>•</span>
+        <a href="https://maps.app.goo.gl/P4evXB1raqKmHJ5X7" target="_blank" rel="noopener noreferrer" class="hover:text-caramel-light transition-colors">
+          Link Road, Near Alpha Fit Gym, Gandhi Colony, Muzaffarnagar
+        </a>
+        <span>•</span>
+        <a href="tel:+919917979900" class="text-caramel-light font-semibold hover:underline">+91 99179 79900</a>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="https://instagram.com/aura.s_coffeecafe" target="_blank" rel="noopener noreferrer" class="hover:text-caramel-light transition-colors">
+          <i class="fa-brands fa-instagram mr-1"></i>@aura.s_coffeecafe
+        </a>
+        <button onclick="openMenuManagerModal()" class="hover:text-caramel-light underline transition-colors">
+          Menu Manager
+        </button>
+        <button onclick="openSettingsModal()" class="hover:text-caramel-light underline transition-colors">
+          Owner WhatsApp Setup
+        </button>
+        <span>© 2026 Aura's Coffee Café</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Floating Cart Bar -->
+  <div id="mobile-floating-bar" class="fixed bottom-3 left-3 right-3 z-30 md:hidden hidden animate-fade-up">
+    <button onclick="toggleCartDrawer(true)"
+      class="w-full bg-espresso text-white p-3.5 rounded-2xl shadow-float flex items-center justify-between border border-white/15">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-caramel text-white font-bold flex items-center justify-center text-sm" id="mobile-bar-count">
+          0
+        </div>
+        <div class="text-left">
+          <p class="text-[11px] uppercase tracking-wider text-latte/70 font-semibold">View Cart &amp; Checkout</p>
+          <p class="text-sm font-bold text-white" id="mobile-bar-total">₹0</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 bg-[#25D366] text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+        <span>Order Now</span>
+        <i class="fa-brands fa-whatsapp text-base"></i>
+      </div>
+    </button>
+  </div>
+
+  <!-- Item Customization Modal -->
+  <div id="customize-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-espresso-dark/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-latte-card w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden border border-espresso/10 max-h-[90vh] flex flex-col animate-fade-up">
+      <!-- Modal Header Image -->
+      <div class="relative h-48 sm:h-52 bg-espresso shrink-0">
+        <img id="modal-item-img" src="" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/30 to-transparent"></div>
+        <button onclick="closeCustomizeModal()"
+          class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="absolute bottom-3.5 left-4 right-4 text-white">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-3.5 h-3.5 rounded-sm bg-white p-0.5 flex items-center justify-center">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            </span>
+            <span id="modal-item-category" class="text-xs font-semibold uppercase tracking-wider text-caramel-light">Category</span>
+          </div>
+          <h3 id="modal-item-name" class="font-serif text-xl sm:text-2xl font-bold leading-tight">Item Name</h3>
+        </div>
+      </div>
+
+      <!-- Modal Options Body -->
+      <div class="p-5 overflow-y-auto space-y-5 flex-1">
+        <p id="modal-item-desc" class="text-sm text-espresso/75 leading-relaxed"></p>
+
+        <!-- Size / Variant Selection -->
+        <div id="modal-sizes-wrapper" class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm text-espresso">Choose Portion / Size</h4>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-caramel/15 text-caramel-dark">Required</span>
+          </div>
+          <div id="modal-sizes-list" class="grid grid-cols-2 gap-2.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Add-ons Selection -->
+        <div id="modal-addons-wrapper" class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm text-espresso">Optional Add-ons</h4>
+            <span class="text-[11px] text-espresso/55">Select any</span>
+          </div>
+          <div id="modal-addons-list" class="space-y-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="p-4 bg-white border-t border-espresso/10 flex items-center gap-3 shrink-0">
+        <div class="flex items-center bg-latte rounded-2xl border border-espresso/15 p-1">
+          <button onclick="changeModalQty(-1)" class="w-9 h-9 rounded-xl hover:bg-white text-espresso font-bold transition-colors">-</button>
+          <span id="modal-qty" class="w-8 text-center font-bold text-sm text-espresso">1</span>
+          <button onclick="changeModalQty(1)" class="w-9 h-9 rounded-xl hover:bg-white text-espresso font-bold transition-colors">+</button>
+        </div>
+
+        <button onclick="confirmAddToCartFromModal()"
+          class="flex-1 bg-espresso hover:bg-caramel text-white font-semibold py-3.5 px-5 rounded-2xl shadow-soft transition-all flex items-center justify-between">
+          <span>Add to Order</span>
+          <span id="modal-total-price" class="font-bold">₹0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Cart & WhatsApp Checkout Drawer -->
+  <div id="cart-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-espresso-dark/60 backdrop-blur-xs transition-opacity" onclick="toggleCartDrawer(false)"></div>
+
+  <aside id="cart-drawer"
+    class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-latte-card shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 bg-espresso text-white flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-3">
+        <div id="cart-logo-slot" class="w-10 h-10 rounded-full bg-[#F6EFE4] shadow-sm overflow-hidden shrink-0 flex items-center justify-center">
+        </div>
+        <div>
+          <h3 class="font-serif font-bold text-lg leading-none">Your Café Order</h3>
+          <p class="text-[11px] text-latte/70 mt-1">AURA'S COFFEE CAFE • Muzaffarnagar</p>
+        </div>
+      </div>
+      <button onclick="toggleCartDrawer(false)"
+        class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Drawer Scrollable Content -->
+    <div id="cart-scroll-body" class="flex-1 overflow-y-auto p-5 space-y-6">
+
+      <!-- Empty Cart View -->
+      <div id="empty-cart-view" class="py-16 text-center space-y-4">
+        <div class="w-20 h-20 rounded-3xl bg-latte text-caramel flex items-center justify-center mx-auto text-3xl">
+          <i class="fa-solid fa-mug-hot"></i>
+        </div>
+        <div>
+          <h4 class="font-serif text-xl font-bold text-espresso">Your cup is empty!</h4>
+          <p class="text-sm text-espresso/65 mt-1 max-w-xs mx-auto">Add freshly brewed coffees, shakes, or snacks from our menu to place a WhatsApp order.</p>
+        </div>
+        <button onclick="toggleCartDrawer(false)"
+          class="px-6 py-3 rounded-2xl bg-espresso text-white text-sm font-semibold hover:bg-caramel transition-colors">
+          Browse Menu
+        </button>
+      </div>
+
+      <!-- Populated Cart Items + Checkout Form -->
+      <div id="populated-cart-view" class="hidden space-y-6">
+        <!-- Cart Items List -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-espresso/60">Selected Items</span>
+            <button onclick="clearCart()" class="text-xs text-red-600 hover:underline font-medium">Clear All</button>
+          </div>
+          <div id="cart-items-list" class="space-y-3">
+            <!-- Dynamic Cart Item Rows -->
+          </div>
+        </div>
+
+        <!-- Bill Summary Card -->
+        <div class="bg-white p-4 rounded-2xl border border-espresso/10 space-y-2.5 text-sm">
+          <div class="flex justify-between text-espresso/75">
+            <span>Item Subtotal</span>
+            <span id="bill-subtotal" class="font-medium text-espresso">₹0</span>
+          </div>
+          <div class="flex justify-between text-espresso/75">
+            <span id="bill-packaging-label">Eco Packaging &amp; Handling</span>
+            <span id="bill-packaging" class="font-medium text-espresso">₹15</span>
+          </div>
+          <div class="flex justify-between text-espresso/75">
+            <span>Gandhi Colony Delivery</span>
+            <span class="font-semibold text-sage">FREE</span>
+          </div>
+          <div class="pt-2.5 border-t border-dashed border-espresso/15 flex justify-between items-center text-base font-bold text-espresso">
+            <span>Grand Total</span>
+            <span id="bill-grand-total" class="text-lg text-caramel-dark">₹0</span>
+          </div>
+        </div>
+
+        <!-- Customer Checkout Details Form -->
+        <div class="bg-white p-4 rounded-2xl border border-espresso/10 space-y-4">
+          <h4 class="font-serif font-bold text-base text-espresso flex items-center gap-2">
+            <i class="fa-solid fa-receipt text-caramel"></i>
+            <span>Order &amp; Delivery Details</span>
+          </h4>
+
+          <!-- Order Type Segmented Control -->
+          <div class="grid grid-cols-2 gap-2 p-1 bg-latte rounded-xl border border-espresso/10">
+            <button type="button" id="order-type-delivery" onclick="setOrderType('delivery')"
+              class="py-2 px-3 rounded-lg text-xs font-bold bg-espresso text-white shadow-xs transition-all">
+              <i class="fa-solid fa-motorcycle mr-1"></i> Home Delivery
+            </button>
+            <button type="button" id="order-type-dinein" onclick="setOrderType('dinein')"
+              class="py-2 px-3 rounded-lg text-xs font-bold text-espresso/75 hover:text-espresso transition-all">
+              <i class="fa-solid fa-utensils mr-1"></i> Dine-In / Pickup
+            </button>
+          </div>
+
+          <!-- Customer Name -->
+          <div>
+            <label class="block text-xs font-semibold text-espresso/80 mb-1">Your Name <span class="text-red-500">*</span></label>
+            <input type="text" id="cust-name" placeholder="e.g., Aarav Sharma"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-latte/50 border border-espresso/15 text-sm focus:outline-none focus:border-caramel" />
+          </div>
+
+          <!-- Customer Phone -->
+          <div>
+            <label class="block text-xs font-semibold text-espresso/80 mb-1">Mobile Number <span class="text-red-500">*</span></label>
+            <input type="tel" id="cust-phone" placeholder="e.g., 9876543210"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-latte/50 border border-espresso/15 text-sm focus:outline-none focus:border-caramel" />
+          </div>
+
+          <!-- Conditional Address or Table Field -->
+          <div id="delivery-address-group">
+            <label class="block text-xs font-semibold text-espresso/80 mb-1">Delivery Address (Muzaffarnagar) <span class="text-red-500">*</span></label>
+            <textarea id="cust-address" rows="2" placeholder="House/Street No., Landmark near Gandhi Colony..."
+              class="w-full px-3.5 py-2 rounded-xl bg-latte/50 border border-espresso/15 text-sm focus:outline-none focus:border-caramel"></textarea>
+          </div>
+
+          <div id="dinein-table-group" class="hidden">
+            <label class="block text-xs font-semibold text-espresso/80 mb-1">Table Number or Pickup Time</label>
+            <input type="text" id="cust-table" placeholder="e.g., Table 4 or Takeaway in 15 mins"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-latte/50 border border-espresso/15 text-sm focus:outline-none focus:border-caramel" />
+          </div>
+
+          <!-- Payment Mode -->
+          <div>
+            <label class="block text-xs font-semibold text-espresso/80 mb-1">Payment Preference</label>
+            <select id="cust-payment"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-latte/50 border border-espresso/15 text-sm focus:outline-none focus:border-caramel">
+              <option value="UPI / QR Code on Delivery">UPI / QR Code on Delivery</option>
+              <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+              <option value="Pay at Café Counter">Pay at Café Counter</option>
+            </select>
+          </div>
+
+          <!-- Special Instructions -->
+          <div>
+            <label class="block text-xs font-semibold text-espresso/80 mb-1">Cooking / Barista Note (Optional)</label>
+            <input type="text" id="cust-notes" placeholder="e.g., Less sugar, extra hot, extra oregano..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-latte/50 border border-espresso/15 text-sm focus:outline-none focus:border-caramel" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Drawer Checkout Footer -->
+    <div id="cart-drawer-footer" class="hidden p-4 bg-white border-t border-espresso/10 shrink-0 space-y-2">
+      <button onclick="placeWhatsAppOrder()"
+        class="w-full bg-[#25D366] hover:bg-[#1fb858] text-white font-bold py-3.5 px-5 rounded-2xl shadow-lg flex items-center justify-center gap-2.5 transition-all active:scale-98">
+        <i class="fa-brands fa-whatsapp text-xl"></i>
+        <span>Place Order on WhatsApp</span>
+        <span id="checkout-btn-amount" class="bg-black/15 px-2.5 py-0.5 rounded-lg text-sm">₹0</span>
+      </button>
+      <p class="text-[11px] text-center text-espresso/55">
+        Opens WhatsApp with your itemized order receipt ready to send.
+      </p>
+    </div>
+  </aside>
+
+  <!-- Store WhatsApp Number Settings Modal -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso-dark/60 backdrop-blur-xs p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl border border-espresso/10 space-y-4 animate-fade-up">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-caramel/15 text-caramel flex items-center justify-center">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+          </div>
+          <h3 class="font-serif font-bold text-lg text-espresso">Café WhatsApp Receiver</h3>
+        </div>
+        <button onclick="closeSettingsModal()" class="text-espresso/50 hover:text-espresso">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-espresso/70 leading-relaxed">
+        Enter the WhatsApp Business number (with country code <strong>91</strong> for India) where customer orders for <strong>AURA'S COFFEE CAFE</strong> should be sent.
+      </p>
+
+      <div>
+        <label class="block text-xs font-bold text-espresso mb-1">WhatsApp Number (Digits Only)</label>
+        <input type="text" id="settings-wa-number" placeholder="919917979900"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-latte border border-espresso/15 text-sm font-mono focus:outline-none focus:border-caramel" />
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button onclick="closeSettingsModal()" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-espresso/70 hover:bg-latte">
+          Cancel
+        </button>
+        <button onclick="saveWhatsAppSettings()" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-espresso text-white hover:bg-caramel transition-colors">
+          Save Number
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Menu Manager Modal (Add Items / Edit Rates / Reset to Official Menu) -->
+  <div id="menu-manager-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso-dark/60 backdrop-blur-xs p-4">
+    <div class="bg-latte-card w-full max-w-2xl rounded-3xl shadow-2xl border border-espresso/10 max-h-[90vh] flex flex-col overflow-hidden animate-fade-up">
+      <div class="px-6 py-4 bg-espresso text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-pen-to-square text-caramel-light"></i>
+          <h3 class="font-serif font-bold text-lg">Aura's Menu &amp; Rate Manager</h3>
+        </div>
+        <button onclick="closeMenuManagerModal()" class="text-white/70 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-6 flex-1">
+        <!-- Add New Item Form -->
+        <div class="bg-white p-4 rounded-2xl border border-espresso/10 space-y-3">
+          <h4 class="font-bold text-sm text-espresso">Add New Menu Item</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="text" id="new-item-name" placeholder="Item Name (e.g., Paneer Cheese Burger)"
+              class="px-3.5 py-2 rounded-xl bg-latte/50 border border-espresso/15 text-xs focus:outline-none focus:border-caramel" />
+            <select id="new-item-category"
+              class="px-3.5 py-2 rounded-xl bg-latte/50 border border-espresso/15 text-xs focus:outline-none focus:border-caramel">
+              <!-- Populated via JS -->
+            </select>
+            <input type="number" id="new-item-price" placeholder="Base / Small Rate (₹)"
+              class="px-3.5 py-2 rounded-xl bg-latte/50 border border-espresso/15 text-xs focus:outline-none focus:border-caramel" />
+            <input type="number" id="new-item-large-price" placeholder="Large Rate ₹ (Optional)"
+              class="px-3.5 py-2 rounded-xl bg-latte/50 border border-espresso/15 text-xs focus:outline-none focus:border-caramel" />
+          </div>
+          <input type="text" id="new-item-desc" placeholder="Short description (ingredients, taste...)"
+            class="w-full px-3.5 py-2 rounded-xl bg-latte/50 border border-espresso/15 text-xs focus:outline-none focus:border-caramel" />
+          <div class="flex items-center justify-between pt-1">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-espresso cursor-pointer">
+              <input type="checkbox" id="new-item-bestseller" class="rounded accent-caramel" />
+              <span>Mark as Bestseller</span>
+            </label>
+            <button onclick="addNewMenuItem()" class="px-4 py-2 rounded-xl bg-espresso hover:bg-caramel text-white text-xs font-bold transition-colors">
+              + Add Item to Menu
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Rate Editor List -->
+        <div class="bg-white p-4 rounded-2xl border border-espresso/10 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-bold text-sm text-espresso">Edit Existing Item Rates</h4>
+            <button onclick="resetToOfficialMenu()" class="text-xs font-semibold text-red-600 hover:underline">
+              Reset to Official 102-Item Menu
+            </button>
+          </div>
+          <input type="text" id="manager-search-input" oninput="renderManagerItemsList(this.value)" placeholder="Filter items to edit rate..."
+            class="w-full px-3.5 py-2 rounded-xl bg-latte/50 border border-espresso/15 text-xs focus:outline-none focus:border-caramel" />
+          <div id="manager-items-list" class="max-h-60 overflow-y-auto divide-y divide-espresso/10">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CAFE CONFIGURATION & COMPLETE MENU CATALOG (ALL 102 ITEMS & EXACT RATES)
+    // =========================================================================
+    const DEFAULT_WA_NUMBER = '919917979900'; // Primary WhatsApp receiver (+91 99179 79900)
+    const CAFE_INFO = {
+      name: "AURA'S COFFEE CAFÉ",
+      tagline: "PAWS • COFFEE • HAPPINESS",
+      phoneDisplay: "+91 99179 79900",
+      altPhone: "9897279900",
+      address: "Link Road, Near Alpha Fit Gym, Gandhi Colony, Muzaffarnagar, Uttar Pradesh 251001",
+      mapsUrl: "https://maps.app.goo.gl/P4evXB1raqKmHJ5X7",
+      packagingFee: 15
+    };
+
+    const CATEGORIES = [
+      { id: 'cold-coffee', label: 'Cold Coffee', subtitle: 'Small & Large Chilled Signatures', icon: 'fa-glass-water' },
+      { id: 'shakes', label: "Shake's", subtitle: 'Thick Creamy Café Shakes', icon: 'fa-blender' },
+      { id: 'mocktails', label: "Mocktail's", subtitle: 'Refreshing Chilled Coolers & Mojitos', icon: 'fa-martini-glass-citrus' },
+      { id: 'tea-chai', label: 'Tea & Chai', subtitle: 'Kulhad Chai, Hot Coffee & Maska Bun', icon: 'fa-mug-hot' },
+      { id: 'sandwich', label: 'Sandwich', subtitle: 'Grilled & Loaded Café Sandwiches', icon: 'fa-bread-slice' },
+      { id: 'momos', label: "Momo's (8pcs.)", subtitle: 'Steamed, Fried, Tandoori, Malai & Kurkure (8 Pcs.)', icon: 'fa-bowl-food' },
+      { id: 'pasta', label: 'Pasta', subtitle: 'Creamy, Tangy & Fusion Penne Bowls', icon: 'fa-utensils' },
+      { id: 'fries', label: 'Fries', subtitle: 'Crispy Golden & Loaded Cheese Fries', icon: 'fa-bacon' },
+      { id: 'burgers', label: "Burger's", subtitle: 'Crispy Tikki & Kurkure Burgers', icon: 'fa-burger' },
+      { id: 'wraps', label: "Wrap's", subtitle: 'Grilled Tortilla Rolls & Tikka Wraps', icon: 'fa-hotdog' },
+      { id: 'garlic-bread', label: 'Garlic Bread', subtitle: 'Baked Garlic Breads & Veg. Pocket', icon: 'fa-cheese' },
+      { id: 'tacos', label: "Taco's", subtitle: 'Crunchy Loaded Mexican-Fusion Tacos', icon: 'fa-pepper-hot' },
+      { id: 'pizzas', label: "Pizza's (Single Cheese, Supreme & Kulhad)", subtitle: 'Single Cheese (₹99), Supreme (Small/Large), Kulhad & 6-In-One Pizza', icon: 'fa-pizza-slice' },
+      { id: 'desserts', label: "Dessert's", subtitle: 'Warm Brownies, Choco Lava & Hot Chocolate', icon: 'fa-ice-cream' },
+      { id: 'maggis', label: "Maggi's", subtitle: '8 Signature Café Maggi Bowls', icon: 'fa-bowl-rice' },
+      { id: 'noodles-chilli', label: 'Noodles & Chilli Potato', subtitle: 'Wok-Tossed Noodles & Crispy Chilli Potatoes', icon: 'fa-fire' }
+    ];
+
+    // Standard "ADD ONE" Add-ons from the Menu Card
+    const STANDARD_FOOD_ADDONS = [
+      { name: "Extra Dip", price: 10 },
+      { name: "Extra Toppings", price: 20 },
+      { name: "Extra Cheese", price: 20 },
+      { name: "Add on cheese slice", price: 20 }
+    ];
+
+    const BEVERAGE_ADDONS = [
+      { name: "Extra Whipped Cream", price: 20 },
+      { name: "Vanilla Ice Cream Scoop", price: 30 },
+      { name: "Choco / Caramel Drizzle", price: 15 }
+    ];
+
+    const IMG = {
+      coldCoffee: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80",
+      frappe: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=80",
+      shakeStrawberry: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=700&q=80",
+      shakeChoco: "https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=700&q=80",
+      shakeBiscoff: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80",
+      mocktailMint: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80",
+      mocktailColor: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=700&q=80",
+      chai: "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=700&q=80",
+      hotCoffee: "https://images.unsplash.com/photo-1572442388796-11668767e53d?auto=format&fit=crop&w=700&q=80",
+      sandwich: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80",
+      momos: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=700&q=80",
+      tandooriMomo: "https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=700&q=80",
+      pastaRed: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=700&q=80",
+      pastaWhite: "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=700&q=80",
+      fries: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=700&q=80",
+      cheeseFries: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80",
+      burger: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80",
+      doubleBurger: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80",
+      wrap: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=700&q=80",
+      garlicBread: "https://images.unsplash.com/photo-1619535860434-ba1d8fa12536?auto=format&fit=crop&w=700&q=80",
+      taco: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=700&q=80",
+      pizzaSingle: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80",
+      pizzaSupreme: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=80",
+      kulhadPizza: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=700&q=80",
+      brownie: "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=700&q=80",
+      maggi: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=700&q=80",
+      noodles: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=80",
+      chilliPotato: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=700&q=80"
+    };
+
+    const MENU_ITEMS = [
+      // ==================== 1. COLD COFFEE (Small / Large) ====================
+      {
+        id: 1, name: "Latte Cold Coffee", category: "cold-coffee", price: 69, veg: true, bestseller: false,
+        desc: "Smooth chilled espresso blended with creamy cold milk and light froth.",
+        image: IMG.coldCoffee,
+        sizes: [{ name: "Small", priceDelta: 0 }, { name: "Large", priceDelta: 30 }],
+        addons: BEVERAGE_ADDONS
+      },
+      {
+        id: 2, name: "Classic Cold Coffee", category: "cold-coffee", price: 79, veg: true, bestseller: true,
+        desc: "Aura's timeless thick blended cold coffee with rich roasted coffee notes.",
+        image: IMG.coldCoffee,
+        sizes: [{ name: "Small", priceDelta: 0 }, { name: "Large", priceDelta: 40 }],
+        addons: BEVERAGE_ADDONS
+      },
+      {
+        id: 3, name: "Wap Cream Cold Coffee", category: "cold-coffee", price: 99, veg: true, bestseller: true,
+        desc: "Signature cold coffee crowned with a generous swirl of velvety whipped cream.",
+        image: IMG.frappe,
+        sizes: [{ name: "Small", priceDelta: 0 }, { name: "Large", priceDelta: 50 }],
+        addons: BEVERAGE_ADDONS
+      },
+      {
+        id: 4, name: "Wap Caramel Coffee", category: "cold-coffee", price: 119, veg: true, bestseller: false,
+        desc: "Rich iced coffee swirled with golden butterscotch caramel sauce and whipped cream.",
+        image: IMG.frappe,
+        sizes: [{ name: "Small", priceDelta: 0 }, { name: "Large", priceDelta: 70 }],
+        addons: BEVERAGE_ADDONS
+      },
+      {
+        id: 5, name: "Wap Cream Vanilla Cold Coffee", category: "cold-coffee", price: 119, veg: true, bestseller: false,
+        desc: "Fragrant Madagascar vanilla infused cold coffee topped with clouds of whipped cream.",
+        image: IMG.coldCoffee,
+        sizes: [{ name: "Small", priceDelta: 0 }, { name: "Large", priceDelta: 70 }],
+        addons: BEVERAGE_ADDONS
+      },
+      {
+        id: 6, name: "Wap Cream Hazelnut Cold Coffee", category: "cold-coffee", price: 119, veg: true, bestseller: true,
+        desc: "Roasted hazelnut blended cold coffee finished with whipped cream topping.",
+        image: IMG.frappe,
+        sizes: [{ name: "Small", priceDelta: 0 }, { name: "Large", priceDelta: 70 }],
+        addons: BEVERAGE_ADDONS
+      },
+      {
+        id: 7, name: "Wap Cream Coffee with Ice Cream", category: "cold-coffee", price: 129, veg: true, bestseller: true,
+        desc: "Indulgent cold coffee loaded with a full scoop of creamy ice cream and whipped cream.",
+        image: IMG.frappe,
+        sizes: [{ name: "Small", priceDelta: 0 }, { name: "Large", priceDelta: 70 }],
+        addons: BEVERAGE_ADDONS
+      },
+
+      // ==================== 2. SHAKE'S ====================
+      {
+        id: 8, name: "Strawberry Shake", category: "shakes", price: 99, veg: true, bestseller: false,
+        desc: "Creamy pink strawberry thick shake blended with berry crush & chilled milk.",
+        image: IMG.shakeStrawberry,
+        sizes: [{ name: "Regular Glass", priceDelta: 0 }],
+        addons: BEVERAGE_ADDONS
+      },
+      {
+        id: 9, name: "Butter Scotch Shake", category: "shakes", price: 99, veg: true, bestseller: false,
+        desc: "Crunchy praline butterscotch thick shake topped with caramel drizzle.",
+        image: IMG.shakeBiscoff,
+        sizes: [{ name: "Regular Glass", priceDelta: 0 }],
+        addons: BEVERAGE_ADDONS
+      },
+      {
+        id: 10, name: "Biscoff Shake", category: "shakes", price: 99, veg: true, bestseller: true,
+        desc: "Caramelized Lotus Biscoff biscuit thick shake with rich cookie crumble.",
+        image: IMG.shakeBiscoff,
+        sizes: [{ name: "Regular Glass", priceDelta: 0 }],
+        addons: BEVERAGE_ADDONS
+      },
+      {
+        id: 11, name: "Vanilla Shake", category: "shakes", price: 99, veg: true, bestseller: false,
+        desc: "Classic velvety French vanilla ice cream thick shake.",
+        image: IMG.shakeStrawberry,
+        sizes: [{ name: "Regular Glass", priceDelta: 0 }],
+        addons: BEVERAGE_ADDONS
+      },
+      {
+        id: 12, name: "Kit-Kat Shake", category: "shakes", price: 119, veg: true, bestseller: true,
+        desc: "Crunchy chocolate wafer Kit-Kat bars blended into rich chocolate ice cream milk.",
+        image: IMG.shakeChoco,
+        sizes: [{ name: "Regular Glass", priceDelta: 0 }],
+        addons: BEVERAGE_ADDONS
+      },
+      {
+        id: 13, name: "Oreo Shake", category: "shakes", price: 119, veg: true, bestseller: true,
+        desc: "Crushed chocolate Oreo cookies spun into a thick cookies-and-cream shake.",
+        image: IMG.shakeChoco,
+        sizes: [{ name: "Regular Glass", priceDelta: 0 }],
+        addons: BEVERAGE_ADDONS
+      },
+      {
+        id: 14, name: "Nuttela Shake", category: "shakes", price: 119, veg: true, bestseller: true,
+        desc: "Loaded hazelnut-chocolate Nutella thick shake for true chocolate lovers.",
+        image: IMG.shakeChoco,
+        sizes: [{ name: "Regular Glass", priceDelta: 0 }],
+        addons: BEVERAGE_ADDONS
+      },
+      {
+        id: 15, name: "Protein Shake", category: "shakes", price: 169, veg: true, bestseller: false,
+        desc: "High-protein post-workout shake crafted for Alpha Fit Gym & fitness enthusiasts.",
+        image: IMG.shakeBiscoff,
+        sizes: [{ name: "Regular Glass", priceDelta: 0 }],
+        addons: BEVERAGE_ADDONS
+      },
+
+      // ==================== 3. MOCKTAIL'S ====================
+      {
+        id: 16, name: "Mint Mozito", category: "mocktails", price: 69, veg: true, bestseller: true,
+        desc: "Refreshing muddled garden mint, fresh lime wedges, crushed ice & sparkling soda.",
+        image: IMG.mocktailMint,
+        sizes: [{ name: "Regular Glass", priceDelta: 0 }],
+        addons: []
+      },
+      {
+        id: 17, name: "Watermelon", category: "mocktails", price: 79, veg: true, bestseller: false,
+        desc: "Chilled juicy watermelon cooler with a hint of mint and tangy lemon.",
+        image: IMG.mocktailColor,
+        sizes: [{ name: "Regular Glass", priceDelta: 0 }],
+        addons: []
+      },
+      {
+        id: 18, name: "Green Apple", category: "mocktails", price: 89, veg: true, bestseller: false,
+        desc: "Crisp tangy green apple fizz served over crushed ice.",
+        image: IMG.mocktailMint,
+        sizes: [{ name: "Regular Glass", priceDelta: 0 }],
+        addons: []
+      },
+      {
+        id: 19, name: "Kiwi", category: "mocktails", price: 89, veg: true, bestseller: false,
+        desc: "Zesty crushed kiwi fruit mocktail with sparkling lime splash.",
+        image: IMG.mocktailMint,
+        sizes: [{ name: "Regular Glass", priceDelta: 0 }],
+        addons: []
+      },
+      {
+        id: 20, name: "Vergin Mojito", category: "mocktails", price: 89, veg: true, bestseller: true,
+        desc: "Classic Cuban-style virgin mojito with fresh mint leaves, lemon & chilled fizz.",
+        image: IMG.mocktailMint,
+        sizes: [{ name: "Regular Glass", priceDelta: 0 }],
+        addons: []
+      },
+      {
+        id: 21, name: "Blue Curacao", category: "mocktails", price: 99, veg: true, bestseller: true,
+        desc: "Vibrant ocean-blue citrus mocktail with sweet orange peel notes and fizz.",
+        image: IMG.mocktailColor,
+        sizes: [{ name: "Regular Glass", priceDelta: 0 }],
+        addons: []
+      },
+      {
+        id: 22, name: "KALA Khatta", category: "mocktails", price: 99, veg: true, bestseller: false,
+        desc: "Nostalgic chatpata jamun kala khatta cooler with roasted cumin & lemon twist.",
+        image: IMG.mocktailColor,
+        sizes: [{ name: "Regular Glass", priceDelta: 0 }],
+        addons: []
+      },
+
+      // ==================== 4. TEA & CHAI ====================
+      {
+        id: 23, name: "Maska Bun", category: "tea-chai", price: 39, veg: true, bestseller: true,
+        desc: "Soft pillowy café bun generously slathered with creamy Amul butter—best paired with chai.",
+        image: IMG.chai,
+        sizes: [{ name: "1 Pc", priceDelta: 0 }],
+        addons: [{ name: "Extra Butter", price: 10 }]
+      },
+      {
+        id: 24, name: "Kulhad Chai", category: "tea-chai", price: 49, veg: true, bestseller: true,
+        desc: "Aromatic kadak Indian tea served piping hot in an earthy clay kulhad.",
+        image: IMG.chai,
+        sizes: [{ name: "1 Kulhad", priceDelta: 0 }],
+        addons: []
+      },
+      {
+        id: 25, name: "Masala Chai", category: "tea-chai", price: 49, veg: true, bestseller: false,
+        desc: "Freshly brewed tea simmered with crushed ginger, green cardamom & warming spices.",
+        image: IMG.chai,
+        sizes: [{ name: "1 Cup", priceDelta: 0 }],
+        addons: []
+      },
+      {
+        id: 26, name: "Special Hot Coffee", category: "tea-chai", price: 59, veg: true, bestseller: true,
+        desc: "Frothy, rich hand-beaten hot café coffee dusted with cocoa.",
+        image: IMG.hotCoffee,
+        sizes: [{ name: "1 Mug", priceDelta: 0 }],
+        addons: []
+      },
+      {
+        id: 27, name: "Lemon Tea", category: "tea-chai", price: 59, veg: true, bestseller: false,
+        desc: "Light, soothing brewed tea infused with fresh lemon juice & honey notes.",
+        image: IMG.chai,
+        sizes: [{ name: "1 Cup", priceDelta: 0 }],
+        addons: []
+      },
+
+      // ==================== 5. SANDWICH ====================
+      {
+        id: 28, name: "Veg. Sandwich", category: "sandwich", price: 69, veg: true, bestseller: false,
+        desc: "Fresh cucumber, tomato, onion & spiced green chutney layered in grilled bread.",
+        image: IMG.sandwich,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 29, name: "Paneer Sandwich", category: "sandwich", price: 99, veg: true, bestseller: false,
+        desc: "Spiced soft cottage cheese cubes with crunchy capsicum, onions & creamy mayo.",
+        image: IMG.sandwich,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 30, name: "Cheese Sandwich", category: "sandwich", price: 109, veg: true, bestseller: false,
+        desc: "Golden toasted sandwich oozing with melted mozzarella & cheddar cheese.",
+        image: IMG.sandwich,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 31, name: "Corn Cheese Sandwich", category: "sandwich", price: 119, veg: true, bestseller: true,
+        desc: "Sweet golden corn kernels folded in creamy herb cheese and grilled crisp.",
+        image: IMG.sandwich,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 32, name: "Cheese Corn with Paneer Sand.", category: "sandwich", price: 139, veg: true, bestseller: true,
+        desc: "Loaded jumbo sandwich combining juicy paneer chunks, sweet corn & molten cheese.",
+        image: IMG.sandwich,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 33, name: "Protein Sandwich", category: "sandwich", price: 149, veg: true, bestseller: false,
+        desc: "Wholesome protein-packed paneer, veggies & herb dressing grilled to perfection.",
+        image: IMG.sandwich,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+
+      // ==================== 6. MOMO'S (8PCS.) ====================
+      {
+        id: 34, name: "Veg. Momo (steamed)", category: "momos", price: 99, veg: true, bestseller: false,
+        desc: "8 pcs soft steamed vegetable dumplings served with fiery red chutney & mayo.",
+        image: IMG.momos,
+        sizes: [{ name: "8 Pcs.", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 35, name: "Veg. Momo (fried)", category: "momos", price: 109, veg: true, bestseller: false,
+        desc: "8 pcs golden crispy fried veg momos served piping hot with spicy dip.",
+        image: IMG.momos,
+        sizes: [{ name: "8 Pcs.", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 36, name: "Tandoori Momo", category: "momos", price: 119, veg: true, bestseller: true,
+        desc: "8 pcs smoky tandoori spiced momos tossed in rich tikka marinade & mint chutney.",
+        image: IMG.tandooriMomo,
+        sizes: [{ name: "8 Pcs.", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 37, name: "Paneer Momo (steamed)", category: "momos", price: 129, veg: true, bestseller: false,
+        desc: "8 pcs delicate steamed momos stuffed with seasoned grated paneer & herbs.",
+        image: IMG.momos,
+        sizes: [{ name: "8 Pcs.", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 38, name: "Paneer Momo Fries", category: "momos", price: 139, veg: true, bestseller: false,
+        desc: "8 pcs crispy golden-fried paneer momos served with tangy Schezwan & mayo.",
+        image: IMG.tandooriMomo,
+        sizes: [{ name: "8 Pcs.", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 39, name: "Kurkure Momo", category: "momos", price: 139, veg: true, bestseller: true,
+        desc: "8 pcs ultra-crunchy cornflake-crusted veg momos fried golden brown.",
+        image: IMG.tandooriMomo,
+        sizes: [{ name: "8 Pcs.", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 40, name: "Malali Momo", category: "momos", price: 149, veg: true, bestseller: true,
+        desc: "8 pcs juicy momos coated in rich, creamy velvety malai & mild aromatic spices.",
+        image: IMG.momos,
+        sizes: [{ name: "8 Pcs.", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 41, name: "Paneer Tandoori Momo", category: "momos", price: 149, veg: true, bestseller: true,
+        desc: "8 pcs paneer-stuffed momos roasted in smoky tandoori masala & cream.",
+        image: IMG.tandooriMomo,
+        sizes: [{ name: "8 Pcs.", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 42, name: "Paneer Kurkure Momo", category: "momos", price: 159, veg: true, bestseller: true,
+        desc: "8 pcs extra-crunchy kurkure-coated momos filled with spiced cottage cheese.",
+        image: IMG.tandooriMomo,
+        sizes: [{ name: "8 Pcs.", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+
+      // ==================== 7. PASTA ====================
+      {
+        id: 43, name: "Red Sauce Pasta", category: "pasta", price: 129, veg: true, bestseller: false,
+        desc: "Penne pasta tossed in tangy herb-roasted tomato arrabbiata sauce & veggies.",
+        image: IMG.pastaRed,
+        sizes: [{ name: "Regular Bowl", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 44, name: "Mix Sauce Pasta", category: "pasta", price: 129, veg: true, bestseller: true,
+        desc: "Best of both worlds—creamy white cheese sauce blended with tangy red marinara.",
+        image: IMG.pastaRed,
+        sizes: [{ name: "Regular Bowl", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 45, name: "Makhni Pasta", category: "pasta", price: 139, veg: true, bestseller: false,
+        desc: "Rich North-Indian buttery makhni gravy fused with Italian penne & herbs.",
+        image: IMG.pastaRed,
+        sizes: [{ name: "Regular Bowl", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 46, name: "Tandoori Pasta", category: "pasta", price: 139, veg: true, bestseller: false,
+        desc: "Smoky tandoori spiced creamy pasta loaded with bell peppers & sweet corn.",
+        image: IMG.pastaRed,
+        sizes: [{ name: "Regular Bowl", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 47, name: "White Sauce Pasta", category: "pasta", price: 149, veg: true, bestseller: true,
+        desc: "Silky, cheesy Alfredo white sauce pasta tossed with sweet corn, capsicum & oregano.",
+        image: IMG.pastaWhite,
+        sizes: [{ name: "Regular Bowl", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+
+      // ==================== 8. FRIES ====================
+      {
+        id: 48, name: "Regular Fries", category: "fries", price: 69, veg: true, bestseller: false,
+        desc: "Classic crispy golden salted French fries served hot.",
+        image: IMG.fries,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 49, name: "Peri-Peri-Fries", category: "fries", price: 79, veg: true, bestseller: true,
+        desc: "Crispy fries tossed in zesty, spicy peri-peri seasoning.",
+        image: IMG.fries,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 50, name: "Cheese Fries", category: "fries", price: 99, veg: true, bestseller: true,
+        desc: "Golden fries generously drizzled with warm liquid cheddar cheese sauce.",
+        image: IMG.cheeseFries,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 51, name: "Mix Sauce Fries", category: "fries", price: 119, veg: true, bestseller: false,
+        desc: "Loaded fries topped with a flavorful medley of creamy cheese, tandoori & tangy sauces.",
+        image: IMG.cheeseFries,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+
+      // ==================== 9. BURGER'S ====================
+      {
+        id: 52, name: "Allo Tikki Burger", category: "burgers", price: 49, veg: true, bestseller: true,
+        desc: "Crispy spiced aloo tikki patty with fresh onions, tomatoes & tangy burger sauce.",
+        image: IMG.burger,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 53, name: "Paneer Tikki Burger", category: "burgers", price: 79, veg: true, bestseller: true,
+        desc: "Juicy spiced paneer patty layered with crunchy lettuce & creamy mayo in a toasted bun.",
+        image: IMG.burger,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 54, name: "Veg. Burger", category: "burgers", price: 89, veg: true, bestseller: false,
+        desc: "Loaded mixed-vegetable patty with crisp veggies & signature house dressing.",
+        image: IMG.burger,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 55, name: "Double Tikki Burger", category: "burgers", price: 99, veg: true, bestseller: true,
+        desc: "Double-stacked crispy patties with double flavor, fresh veggies & rich sauces.",
+        image: IMG.doubleBurger,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 56, name: "Paneer Tikki Kurkure", category: "burgers", price: 99, veg: true, bestseller: true,
+        desc: "Extra-crunchy kurkure-crusted paneer patty burger with zesty tandoori mayo.",
+        image: IMG.doubleBurger,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+
+      // ==================== 10. WRAP'S ====================
+      {
+        id: 57, name: "Veg. Wrap", category: "wraps", price: 89, veg: true, bestseller: false,
+        desc: "Soft grilled tortilla rolled with crunchy veggies, herbs & creamy dressing.",
+        image: IMG.wrap,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 58, name: "Paneer Wrap", category: "wraps", price: 109, veg: true, bestseller: false,
+        desc: "Spiced cottage cheese strips, crisp capsicum & onions wrapped in a warm tortilla.",
+        image: IMG.wrap,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 59, name: "Allo Tikki Wrap", category: "wraps", price: 109, veg: true, bestseller: false,
+        desc: "Crispy seasoned aloo tikki strips rolled with mint-mayo & crunchy salad.",
+        image: IMG.wrap,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 60, name: "Paneer Tikka wrap", category: "wraps", price: 129, veg: true, bestseller: true,
+        desc: "Smoky marinated paneer tikka chunks wrapped with onions, peppers & tandoori sauce.",
+        image: IMG.wrap,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+
+      // ==================== 11. GARLIC BREAD ====================
+      {
+        id: 61, name: "Normal Garlic Bread", category: "garlic-bread", price: 99, veg: true, bestseller: false,
+        desc: "Freshly baked garlic-butter herb breadsticks served warm.",
+        image: IMG.garlicBread,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 62, name: "Stuff Garlic Bread", category: "garlic-bread", price: 119, veg: true, bestseller: true,
+        desc: "Golden stuffed garlic bread packed with sweet corn, jalapeños & melted cheese.",
+        image: IMG.garlicBread,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 63, name: "Cheese Garlic Bread", category: "garlic-bread", price: 129, veg: true, bestseller: true,
+        desc: "Garlic herb bread generously blanketed with bubbling mozzarella cheese.",
+        image: IMG.garlicBread,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 64, name: "Veg. Pocket", category: "garlic-bread", price: 129, veg: true, bestseller: false,
+        desc: "Baked golden calzone-style pocket filled with spiced veggies & gooey cheese.",
+        image: IMG.garlicBread,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+
+      // ==================== 12. TACO'S ====================
+      {
+        id: 65, name: "Veg. Taco", category: "tacos", price: 99, veg: true, bestseller: false,
+        desc: "Crispy folded taco shell filled with seasoned veggies, salsa & creamy cheese.",
+        image: IMG.taco,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 66, name: "Paneer Taco", category: "tacos", price: 119, veg: true, bestseller: true,
+        desc: "Crunchy taco loaded with spiced paneer cubes, lettuce & tangy dressing.",
+        image: IMG.taco,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 67, name: "Makhni Taco", category: "tacos", price: 139, veg: true, bestseller: false,
+        desc: "Fusion taco stuffed with velvety makhni paneer, onions & melted cheese.",
+        image: IMG.taco,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+
+      // ==================== 13. PIZZA'S (Single Cheese ₹99, Supreme Small/Large, Kulhad & 6 In One) ====================
+      // --- Single Cheese Pizza (₹99) ---
+      {
+        id: 68, name: "Onion Pizza (Single Cheese)", category: "pizzas", subGroup: "Single Cheese Pizza", price: 99, veg: true, bestseller: false,
+        desc: "Freshly baked crust topped with crunchy red onions, pizza sauce & mozzarella cheese.",
+        image: IMG.pizzaSingle,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 69, name: "Capsicum Pizza (Single Cheese)", category: "pizzas", subGroup: "Single Cheese Pizza", price: 99, veg: true, bestseller: false,
+        desc: "Crisp green bell peppers baked over zesty marinara and melted mozzarella.",
+        image: IMG.pizzaSingle,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 70, name: "Corn Pizza (Single Cheese)", category: "pizzas", subGroup: "Single Cheese Pizza", price: 99, veg: true, bestseller: true,
+        desc: "Sweet golden corn kernels paired with gooey mozzarella on a crisp crust.",
+        image: IMG.pizzaSingle,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 71, name: "Paneer Pizza (Single Cheese)", category: "pizzas", subGroup: "Single Cheese Pizza", price: 99, veg: true, bestseller: true,
+        desc: "Soft marinated paneer cubes baked with rich tomato sauce & mozzarella cheese.",
+        image: IMG.pizzaSingle,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 72, name: "Cheese Pizza (Single Cheese)", category: "pizzas", subGroup: "Single Cheese Pizza", price: 99, veg: true, bestseller: false,
+        desc: "Classic 100% mozzarella cheese pizza seasoned with oregano & chilli flakes.",
+        image: IMG.pizzaSingle,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+
+      // --- Supreme Pizza (Small / Large) ---
+      {
+        id: 73, name: "Margherita Pizza (Supreme)", category: "pizzas", subGroup: "Supreme Pizza", price: 139, veg: true, bestseller: false,
+        desc: "Classic Italian Margherita loaded with extra mozzarella cheese & fragrant basil herbs.",
+        image: IMG.pizzaSupreme,
+        sizes: [{ name: "Small", priceDelta: 0 }, { name: "Large", priceDelta: 100 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 74, name: "Farm House (Supreme)", category: "pizzas", subGroup: "Supreme Pizza", price: 199, veg: true, bestseller: true,
+        desc: "Garden-fresh overload of onions, capsicum, tomatoes, mushrooms & golden mozzarella.",
+        image: IMG.pizzaSupreme,
+        sizes: [{ name: "Small", priceDelta: 0 }, { name: "Large", priceDelta: 140 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 75, name: "Paneer Tikka Pizza (Supreme)", category: "pizzas", subGroup: "Supreme Pizza", price: 199, veg: true, bestseller: true,
+        desc: "Smoky tandoori paneer tikka chunks, red paprika, onions & molten mozzarella.",
+        image: IMG.pizzaSupreme,
+        sizes: [{ name: "Small", priceDelta: 0 }, { name: "Large", priceDelta: 140 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 76, name: "Chilli Paneer Tikka Pizza (Supreme)", category: "pizzas", subGroup: "Supreme Pizza", price: 199, veg: true, bestseller: false,
+        desc: "Fiery Indo-Chinese chilli paneer tikka tossed with capsicum, jalapeños & cheese.",
+        image: IMG.pizzaSupreme,
+        sizes: [{ name: "Small", priceDelta: 0 }, { name: "Large", priceDelta: 140 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 77, name: "Pappy Paneer Pizza (Supreme)", category: "pizzas", subGroup: "Supreme Pizza", price: 219, veg: true, bestseller: true,
+        desc: "Generous chunks of spiced paneer, red paprika, crisp capsicum & extra cheese pull.",
+        image: IMG.pizzaSupreme,
+        sizes: [{ name: "Small", priceDelta: 0 }, { name: "Large", priceDelta: 130 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 78, name: "Aura's Special Pizza (Supreme)", category: "pizzas", subGroup: "Supreme Pizza", price: 359, veg: true, bestseller: true,
+        desc: "Our signature house masterpiece packed with exotic veggies, paneer, olives, corn & double cheese.",
+        image: IMG.pizzaSupreme,
+        sizes: [{ name: "Small", priceDelta: 0 }, { name: "Large", priceDelta: 140 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+
+      // --- Kulhad Pizza & 6 In One Pizza ---
+      {
+        id: 79, name: "Veg. Kulhad Pizza", category: "pizzas", subGroup: "Kulhad Pizza", price: 109, veg: true, bestseller: true,
+        desc: "Viral clay-pot baked pizza layered with spiced veggies, pizza sauce & bubbling cheese.",
+        image: IMG.kulhadPizza,
+        sizes: [{ name: "1 Kulhad", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 80, name: "Paneer Kulhad Pizza", category: "pizzas", subGroup: "Kulhad Pizza", price: 129, veg: true, bestseller: true,
+        desc: "Baked in an earthy kulhad with soft paneer cubes, sweet corn, herbs & molten mozzarella.",
+        image: IMG.kulhadPizza,
+        sizes: [{ name: "1 Kulhad", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 81, name: "Tandoori Kulhad Pizza", category: "pizzas", subGroup: "Kulhad Pizza", price: 139, veg: true, bestseller: false,
+        desc: "Smoky tandoori sauce & spiced veggies baked piping hot in a traditional kulhad.",
+        image: IMG.kulhadPizza,
+        sizes: [{ name: "1 Kulhad", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 82, name: "6 In One Pizza", category: "pizzas", subGroup: "Kulhad Pizza", price: 599, veg: true, bestseller: true,
+        desc: "Party-sized grand pizza featuring 6 distinct gourmet topping sections in one box!",
+        image: IMG.pizzaSupreme,
+        sizes: [{ name: "Party Size", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+
+      // ==================== 14. DESSERT'S ====================
+      {
+        id: 83, name: "Choco Lava Cake", category: "desserts", price: 59, veg: true, bestseller: true,
+        desc: "Warm dark chocolate cake with an irresistible oozing molten chocolate center.",
+        image: IMG.brownie,
+        sizes: [{ name: "1 Pc", priceDelta: 0 }],
+        addons: []
+      },
+      {
+        id: 84, name: "Hot Chocolate", category: "desserts", price: 69, veg: true, bestseller: false,
+        desc: "Rich, velvety melted cocoa drink served warm and comforting.",
+        image: IMG.hotCoffee,
+        sizes: [{ name: "1 Mug", priceDelta: 0 }],
+        addons: []
+      },
+      {
+        id: 85, name: "Brownie", category: "desserts", price: 89, veg: true, bestseller: false,
+        desc: "Dense, fudgy Belgian chocolate brownie baked with a crackly top.",
+        image: IMG.brownie,
+        sizes: [{ name: "1 Pc", priceDelta: 0 }],
+        addons: []
+      },
+      {
+        id: 86, name: "Brownie with ice cream", category: "desserts", price: 110, veg: true, bestseller: true,
+        desc: "Warm fudgy chocolate brownie topped with a chilled scoop of vanilla ice cream & choco sauce.",
+        image: IMG.brownie,
+        sizes: [{ name: "Regular", priceDelta: 0 }],
+        addons: []
+      },
+
+      // ==================== 15. MAGGI'S ====================
+      {
+        id: 87, name: "Classical Maggi", category: "maggis", price: 49, veg: true, bestseller: false,
+        desc: "Original hot & comforting 2-minute masala Maggi cooked to perfection.",
+        image: IMG.maggi,
+        sizes: [{ name: "Regular Bowl", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 88, name: "Veg. Maggi", category: "maggis", price: 69, veg: true, bestseller: false,
+        desc: "Masala Maggi tossed with crunchy garden peas, carrots, onions & capsicum.",
+        image: IMG.maggi,
+        sizes: [{ name: "Regular Bowl", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 89, name: "Cheese Maggi", category: "maggis", price: 79, veg: true, bestseller: true,
+        desc: "Creamy, cheesy masala Maggi topped with melted cheddar & oregano.",
+        image: IMG.maggi,
+        sizes: [{ name: "Regular Bowl", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 90, name: "Butter Maggi", category: "maggis", price: 99, veg: true, bestseller: false,
+        desc: "Rich, silky Maggi finished with a generous dollop of melted Amul butter.",
+        image: IMG.maggi,
+        sizes: [{ name: "Regular Bowl", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 91, name: "Tandoori Maggi", category: "maggis", price: 109, veg: true, bestseller: false,
+        desc: "Smoky tandoori spiced Maggi tossed with veggies & creamy tikka dressing.",
+        image: IMG.maggi,
+        sizes: [{ name: "Regular Bowl", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 92, name: "Mix Sauce Maggi", category: "maggis", price: 119, veg: true, bestseller: false,
+        desc: "Tangy & creamy fusion Maggi cooked in red & white café sauces.",
+        image: IMG.maggi,
+        sizes: [{ name: "Regular Bowl", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 93, name: "Peri-Peri Maggi", category: "maggis", price: 119, veg: true, bestseller: true,
+        desc: "Fiery peri-peri spiced masala Maggi for lovers of bold, zesty heat.",
+        image: IMG.maggi,
+        sizes: [{ name: "Regular Bowl", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 94, name: "Loaded Maggi (2 pkt.)", category: "maggis", price: 139, veg: true, bestseller: true,
+        desc: "Double-pack feast Maggi loaded with veggies, butter, herbs & extra cheese.",
+        image: IMG.maggi,
+        sizes: [{ name: "Double Pack (2 pkt.)", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+
+      // ==================== 16. NOODLES & CHILLI POTATO ====================
+      {
+        id: 95, name: "Veg. Noodles", category: "noodles-chilli", price: 99, veg: true, bestseller: false,
+        desc: "Wok-tossed street-style noodles with julienned cabbage, carrots & capsicum.",
+        image: IMG.noodles,
+        sizes: [{ name: "Regular Plate", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 96, name: "Chilli Garlic Noodles", category: "noodles-chilli", price: 119, veg: true, bestseller: true,
+        desc: "Aromatic burnt-garlic & red chilli wok-tossed noodles with crisp veggies.",
+        image: IMG.noodles,
+        sizes: [{ name: "Regular Plate", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 97, name: "Schezwan Noodles", category: "noodles-chilli", price: 119, veg: true, bestseller: false,
+        desc: "Spicy, bold Schezwan sauce noodles tossed on high flame.",
+        image: IMG.noodles,
+        sizes: [{ name: "Regular Plate", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 98, name: "Veg. Singapuri Noodles", category: "noodles-chilli", price: 139, veg: true, bestseller: true,
+        desc: "Flavorful Singapore-style noodles tossed with exotic veggies & aromatic spices.",
+        image: IMG.noodles,
+        sizes: [{ name: "Regular Plate", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 99, name: "Hakka Noodles", category: "noodles-chilli", price: 139, veg: true, bestseller: false,
+        desc: "Classic Indo-Chinese Hakka noodles tossed with crunchy veggies & soy-pepper glaze.",
+        image: IMG.noodles,
+        sizes: [{ name: "Regular Plate", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 100, name: "Chilli Potato", category: "noodles-chilli", price: 99, veg: true, bestseller: false,
+        desc: "Crispy fried potato fingers tossed in spicy Indo-Chinese chilli garlic sauce.",
+        image: IMG.chilliPotato,
+        sizes: [{ name: "Regular Plate", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 101, name: "Honey Chilli Potato", category: "noodles-chilli", price: 119, veg: true, bestseller: true,
+        desc: "Crispy golden potato fingers glazed in sweet honey, fiery chilli & toasted sesame seeds.",
+        image: IMG.chilliPotato,
+        sizes: [{ name: "Regular Plate", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      },
+      {
+        id: 102, name: "Paneer Chilli Potao", category: "noodles-chilli", price: 139, veg: true, bestseller: true,
+        desc: "Crispy potato fingers & soft paneer cubes tossed together in zesty chilli-garlic sauce.",
+        image: IMG.chilliPotato,
+        sizes: [{ name: "Regular Plate", priceDelta: 0 }],
+        addons: STANDARD_FOOD_ADDONS
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & MENU STORAGE
+    // =========================================================================
+    let menuData = [];
+    try {
+      const savedMenu = localStorage.getItem('auras_cafe_custom_menu_v1');
+      menuData = savedMenu ? JSON.parse(savedMenu) : [...MENU_ITEMS];
+    } catch (e) {
+      menuData = [...MENU_ITEMS];
+    }
+
+    let state = {
+      selectedCategory: 'all',
+      searchQuery: '',
+      onlyBestseller: false,
+      sortBy: 'default',
+      cart: [],
+      orderType: 'delivery', // 'delivery' | 'dinein'
+      waNumber: localStorage.getItem('auras_cafe_wa_number') || DEFAULT_WA_NUMBER,
+      activeModalItem: null,
+      modalSelectedSizeIdx: 0,
+      modalSelectedAddons: [],
+      modalQty: 1
+    };
+
+    // Load persisted cart if available
+    try {
+      const savedCart = localStorage.getItem('auras_cafe_cart');
+      if (savedCart) {
+        state.cart = JSON.parse(savedCart);
+      }
+    } catch (e) {
+      state.cart = [];
+    }
+
+    // =========================================================================
+    // 3. INITIALIZATION & STORE HOURS CHECK
+    // =========================================================================
+    const AURAS_OFFICIAL_LOGO_SVG = `
+      <svg viewBox="0 0 400 400" class="w-full h-full block" role="img" aria-label="Aura's Coffee Café Official Logo">
+        <defs>
+          <!-- Warm cream circular medallion background -->
+          <radialGradient id="auraCreamBg" cx="50%" cy="46%" r="54%">
+            <stop offset="0%" stop-color="#FAF4EA"/>
+            <stop offset="78%" stop-color="#F5EDE0"/>
+            <stop offset="100%" stop-color="#EDE2D0"/>
+          </radialGradient>
+          <!-- Subtle warm shading on cat fur -->
+          <linearGradient id="catFurShade" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#F7EFE3"/>
+            <stop offset="68%" stop-color="#EBDEC9"/>
+            <stop offset="100%" stop-color="#D4BEA0"/>
+          </linearGradient>
+          <!-- Steam gradient -->
+          <linearGradient id="steamGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#B99F82" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#D5C2AA" stop-opacity="0.35"/>
+          </linearGradient>
+          <!-- Curved bottom path for PAWS. COFFEE. HAPPINESS. -->
+          <path id="auraBottomArc" d="M 88,282 A 136,136 0 0,0 312,282" />
+        </defs>
+
+        <!-- Seamless Circular Medallion -->
+        <circle cx="200" cy="200" r="198" fill="url(#auraCreamBg)" />
+
+        <!-- Outer Thin Dark Brown Frame & Inner Open Arcs -->
+        <circle cx="200" cy="200" r="184" fill="none" stroke="#5A3F2B" stroke-width="2.2" opacity="0.65" />
+        <path d="M 68,215 A 134,134 0 1,1 332,215" fill="none" stroke="#5A3F2B" stroke-width="3.2" stroke-linecap="round" />
+
+        <!-- Rising Wispy Steam from Small Cup -->
+        <path d="M 157,134 C 148,116 164,105 154,88 C 147,76 162,64 176,68 C 188,72 184,86 174,84"
+              fill="none" stroke="url(#steamGrad)" stroke-width="7.5" stroke-linecap="round" />
+        <path d="M 184,116 C 180,104 191,98 187,88 C 184,81 193,77 197,83"
+              fill="none" stroke="url(#steamGrad)" stroke-width="4.5" stroke-linecap="round" />
+
+        <!-- Coffee Cup Back Rim -->
+        <path d="M 134,168 C 134,154 266,154 266,168" fill="none" stroke="#573D2B" stroke-width="3.5" stroke-linecap="round" />
+
+        <!-- Relaxed Garfield-Style Cat Body Lounging in Cup -->
+        <path d="M 154,174 C 158,154 185,146 218,148 C 244,150 256,160 254,175 C 232,184 176,184 154,174 Z"
+              fill="url(#catFurShade)" stroke="#573D2B" stroke-width="3" stroke-linejoin="round" />
+
+        <!-- Cat Head, Cheeks & Pointed Striped Ears -->
+        <path d="M 205,112
+                 L 215,87 C 219,83 226,86 231,96
+                 Q 241,96 248,101
+                 L 261,95 C 266,97 266,105 261,115
+                 C 268,121 268,131 261,137
+                 C 265,144 257,153 244,152
+                 C 233,156 214,154 205,147
+                 C 194,146 191,135 198,128
+                 C 196,120 200,114 205,112 Z"
+              fill="url(#catFurShade)" stroke="#573D2B" stroke-width="3" stroke-linejoin="round" />
+
+        <!-- Ear Inner Shading & Forehead Stripes -->
+        <path d="M 216,90 L 220,101 L 227,98 Z" fill="#573D2B" />
+        <path d="M 260,98 L 253,104 L 258,109 Z" fill="#573D2B" />
+        <path d="M 237,98 L 236,104 M 242,99 L 240,105 M 247,101 L 244,106" stroke="#573D2B" stroke-width="2.2" stroke-linecap="round" />
+
+        <!-- Whiskers -->
+        <path d="M 197,121 L 186,117 M 196,126 L 185,125 M 266,123 L 276,120 M 266,129 L 276,130"
+              stroke="#573D2B" stroke-width="2" stroke-linecap="round" />
+
+        <!-- Sleepy Heavy-Lidded Garfield Eyes -->
+        <ellipse cx="222" cy="121" rx="11" ry="12.5" fill="#FAF4EA" stroke="#573D2B" stroke-width="2.6" />
+        <ellipse cx="243" cy="124" rx="10.5" ry="12" fill="#FAF4EA" stroke="#573D2B" stroke-width="2.6" />
+        <!-- Half-closed Droopy Eyelids -->
+        <path d="M 211,120 Q 222,123 233,121" fill="none" stroke="#573D2B" stroke-width="2.8" stroke-linecap="round" />
+        <path d="M 233,123 Q 243,126 253,125" fill="none" stroke="#573D2B" stroke-width="2.8" stroke-linecap="round" />
+        <!-- Subtle Pupils under lids -->
+        <circle cx="222" cy="125" r="2.1" fill="#573D2B" />
+        <circle cx="242" cy="128" r="2.1" fill="#573D2B" />
+
+        <!-- Cute Oval Nose & Puffy Muzzle Cheeks -->
+        <path d="M 212,134 C 207,139 213,146 222,144 C 226,143 229,141 230,139 C 232,142 236,146 243,146 C 251,146 255,140 250,135"
+              fill="#FAF4EA" stroke="#573D2B" stroke-width="2.4" stroke-linecap="round" />
+        <ellipse cx="231" cy="135" rx="4.8" ry="3.4" fill="#FAF4EA" stroke="#573D2B" stroke-width="2.4" />
+        <!-- Content Smirk -->
+        <path d="M 205,135 Q 208,140 212,139" fill="none" stroke="#573D2B" stroke-width="2" stroke-linecap="round" />
+
+        <!-- Left Paw Resting Chin -->
+        <path d="M 244,167 C 242,155 247,144 256,143 C 264,142 269,149 267,158 C 266,165 260,171 251,171 Z"
+              fill="url(#catFurShade)" stroke="#573D2B" stroke-width="2.8" />
+        <path d="M 252,145 L 251,153 M 259,145 L 257,153" stroke="#573D2B" stroke-width="2" stroke-linecap="round" />
+
+        <!-- Small Steaming Espresso Cup Held in Right Paw -->
+        <path d="M 155,137 L 187,137 L 184,158 C 183,164 159,164 158,158 Z"
+              fill="#F7EFE3" stroke="#573D2B" stroke-width="2.6" stroke-linejoin="round" />
+        <ellipse cx="171" cy="137" rx="16" ry="4.5" fill="#573D2B" />
+        <ellipse cx="171" cy="137.5" rx="12" ry="2.6" fill="#7D583C" />
+        <!-- Right Paw Fingers Gripping Small Cup -->
+        <path d="M 146,143 C 143,143 143,148 147,149 C 143,150 143,155 148,156 C 144,157 145,162 151,162 L 158,161 L 156,142 Z"
+              fill="url(#catFurShade)" stroke="#573D2B" stroke-width="2.5" stroke-linejoin="round" />
+
+        <!-- Giant Coffee Mug Foreground -->
+        <path d="M 134,168 C 148,180 252,180 266,168 L 263,184 C 259,202 250,214 238,221 M 162,221 C 148,213 139,199 136,181 Z"
+              fill="#FAF4EA" stroke="#573D2B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Inner Rim Double Line -->
+        <path d="M 138,166 C 156,176 244,176 262,166" fill="none" stroke="#573D2B" stroke-width="2.2" />
+
+        <!-- Big Mug Handle on Right -->
+        <path d="M 264,173 C 292,168 296,207 256,210" fill="none" stroke="#573D2B" stroke-width="4.2" stroke-linecap="round" />
+        <path d="M 263,179 C 283,176 286,200 259,203" fill="none" stroke="#573D2B" stroke-width="2.2" stroke-linecap="round" />
+
+        <!-- Striped Cat Tail Hanging Over Mug Rim -->
+        <path d="M 176,175 C 172,188 171,203 177,209 C 184,214 196,211 198,202 C 200,193 198,183 196,177"
+              fill="#D4BEA0" stroke="#573D2B" stroke-width="2.8" stroke-linecap="round" />
+        <!-- Tail Stripes & Dark Tip -->
+        <path d="M 174,185 L 182,186 M 173,192 L 182,193 M 174,199 L 183,199" stroke="#573D2B" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M 175,204 C 179,212 194,212 197,203 C 191,204 182,204 175,204 Z" fill="#573D2B" />
+
+        <!-- Two Small Dark Brown Hearts Above 'u' -->
+        <path d="M 214,213 C 206,203 197,209 214,224 C 231,209 222,203 214,213 Z" fill="#573D2B" />
+        <path d="M 206,201 C 202,196 198,199 206,206 C 214,199 210,196 206,201 Z" fill="#573D2B" />
+
+        <!-- Large Serif Brand Name: aura's with Swash Descender on 'a' -->
+        <text x="204" y="269" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="88" letter-spacing="-1.5" fill="#573D2B">aura’s</text>
+        <!-- Signature Curved Swash Extending from First 'a' Under COFFEE CAFÉ -->
+        <path d="M 131,254 C 130,284 156,304 195,301 C 172,299 144,284 140,256 Z" fill="#573D2B" />
+
+        <!-- Subtitle: — COFFEE CAFÉ — -->
+        <line x1="150" y1="283" x2="163" y2="283" stroke="#573D2B" stroke-width="2.2" stroke-linecap="round" />
+        <text x="223" y="288" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="16.5" letter-spacing="2.4" fill="#573D2B">COFFEE CAFÉ</text>
+        <line x1="284" y1="283" x2="297" y2="283" stroke="#573D2B" stroke-width="2.2" stroke-linecap="round" />
+
+        <!-- Coffee Bean Icon Below Subtitle -->
+        <g transform="translate(209, 305) rotate(16)">
+          <ellipse cx="0" cy="0" rx="6" ry="8.5" fill="#573D2B" />
+          <path d="M 0,-7.5 C -2,-2.5 2,2.5 0,7.5" fill="none" stroke="#FAF4EA" stroke-width="1.5" stroke-linecap="round" />
+        </g>
+
+        <!-- Bottom Framing Arcs & Curved Tagline -->
+        <path d="M 96,277 A 130,130 0 0,0 185,328" fill="none" stroke="#573D2B" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+        <path d="M 233,328 A 130,130 0 0,0 308,274" fill="none" stroke="#573D2B" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+        <text font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="11.5" letter-spacing="2.6" fill="#573D2B">
+          <textPath href="#auraBottomArc" startOffset="50%" text-anchor="middle">• PAWS. COFFEE. HAPPINESS.</textPath>
+        </text>
+      </svg>
+    `;
+
+    // The supplied Aura's Coffee Café emblem is embedded in this HTML file.
+    // This keeps the logo available offline and removes the need for a logo uploader.
+    const AURAS_LOGO_DATA_URL = "data:image/webp;base64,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";
+
+    function renderBrandLogos() {
+      const logoMarkup = `<img src="${AURAS_LOGO_DATA_URL}" alt="Aura's Coffee Café Logo" class="w-full h-full object-cover rounded-full" />`;
+      ['nav-logo-slot', 'hero-logo-slot', 'cart-logo-slot', 'footer-logo-slot'].forEach(slotId => {
+        const el = document.getElementById(slotId);
+        if (el) el.innerHTML = logoMarkup;
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderBrandLogos();
+      updateStoreOpenStatus();
+      updateDisplayedCafePhone();
+      renderCategoryTabs();
+      renderMenuGrid();
+      renderCartUI();
+    });
+
+    function updateStoreOpenStatus() {
+      const now = new Date();
+      const hour = now.getHours();
+      const badge = document.getElementById('store-status-badge');
+      const text = document.getElementById('store-status-text');
+
+      // Cafe hours: 10:00 AM (10) to 11:00 PM (23)
+      if (hour >= 10 && hour < 23) {
+        badge.className = "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sage-light text-sage border border-sage/20";
+        text.textContent = "Open Now • Closes at 11:00 PM";
+      } else {
+        badge.className = "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300";
+        text.textContent = "Pre-Order Open • Opens at 10:00 AM";
+      }
+    }
+
+    function updateDisplayedCafePhone() {
+      const el = document.getElementById('display-cafe-phone');
+      if (el) {
+        const clean = state.waNumber.replace(/\D/g, '');
+        if (clean.length === 12 && clean.startsWith('91')) {
+          el.textContent = `+91 ${clean.slice(2, 7)} ${clean.slice(7)}`;
+        } else {
+          el.textContent = `+${clean}`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. MENU RENDERING (ALL 16 CATEGORIES & ALL 102 ITEMS VISIBLE TOGETHER)
+    // =========================================================================
+    function renderCategoryTabs() {
+      const container = document.getElementById('category-tabs');
+      const allBtn = document.getElementById('btn-show-all-sections');
+      if (allBtn) {
+        allBtn.className = state.selectedCategory === 'all'
+          ? 'text-[11px] font-bold px-3 py-1 rounded-lg bg-espresso text-white shadow-xs'
+          : 'text-[11px] font-bold px-3 py-1 rounded-lg bg-white text-espresso border border-espresso/15 hover:border-caramel';
+      }
+
+      container.innerHTML = CATEGORIES.map(cat => {
+        const count = menuData.filter(i => i.category === cat.id).length;
+        const isActive = state.selectedCategory === cat.id;
+        return `
+          <button onclick="handleCategoryTabClick('${cat.id}')"
+            class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
+              isActive
+                ? 'bg-espresso text-white shadow-soft'
+                : 'bg-white text-espresso/80 hover:text-espresso border border-espresso/10 hover:border-caramel'
+            }">
+            <i class="fa-solid ${cat.icon} ${isActive ? 'text-caramel-light' : 'text-caramel'}"></i>
+            <span>${cat.label}</span>
+            <span class="text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-latte text-espresso/70'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function handleCategoryTabClick(categoryId) {
+      // If all sections are currently shown, smoothly scroll straight to that category section!
+      if (state.selectedCategory === 'all') {
+        const targetSection = document.getElementById(`cat-section-${categoryId}`);
+        if (targetSection) {
+          const yOffset = -145;
+          const y = targetSection.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+          return;
+        }
+      }
+      selectCategory(categoryId);
+    }
+
+    function selectCategory(categoryId) {
+      state.selectedCategory = categoryId;
+      renderCategoryTabs();
+      renderMenuGrid();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      renderMenuGrid();
+    }
+
+    function toggleQuickFilter(type) {
+      if (type === 'bestseller') {
+        state.onlyBestseller = !state.onlyBestseller;
+        const btn = document.getElementById('filter-bestseller');
+        btn.classList.toggle('bg-caramel/15', state.onlyBestseller);
+        btn.classList.toggle('border-caramel', state.onlyBestseller);
+        btn.classList.toggle('text-espresso', state.onlyBestseller);
+      }
+      renderMenuGrid();
+    }
+
+    function handleSort(val) {
+      state.sortBy = val;
+      renderMenuGrid();
+    }
+
+    function resetFilters() {
+      state.selectedCategory = 'all';
+      state.searchQuery = '';
+      state.onlyBestseller = false;
+      state.sortBy = 'default';
+      document.getElementById('menu-search').value = '';
+      document.getElementById('menu-sort').value = 'default';
+      document.getElementById('filter-bestseller').classList.remove('bg-caramel/15', 'border-caramel', 'text-espresso');
+      renderCategoryTabs();
+      renderMenuGrid();
+    }
+
+    function renderMenuCardHTML(item) {
+      const itemQtyInCart = state.cart
+        .filter(c => c.itemId === item.id)
+        .reduce((sum, c) => sum + c.qty, 0);
+
+      const hasSmallLarge = item.sizes && item.sizes.length > 1;
+      const largePrice = hasSmallLarge ? item.price + item.sizes[1].priceDelta : null;
+
+      return `
+        <div class="bg-latte-card rounded-3xl border border-espresso/10 shadow-card hover:shadow-soft transition-all overflow-hidden flex flex-col group">
+          <!-- Image Header -->
+          <div class="relative h-40 overflow-hidden bg-espresso/5">
+            <img
+              src="${item.image}"
+              onerror="this.src='https://placehold.co/600x400/2C1A12/F8F3EC?text=${encodeURIComponent(item.name)}'"
+              alt="${item.name}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+            <!-- Badges -->
+            <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
+              <span class="w-5 h-5 rounded-md bg-white/95 shadow-xs flex items-center justify-center" title="100% Vegetarian">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              </span>
+              ${item.bestseller ? `
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-espresso/90 text-caramel-light backdrop-blur-xs">
+                  <i class="fa-solid fa-fire mr-1"></i>Bestseller
+                </span>
+              ` : ''}
+              ${item.subGroup ? `
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/95 text-espresso shadow-xs">
+                  ${item.subGroup}
+                </span>
+              ` : ''}
+            </div>
+            ${itemQtyInCart > 0 ? `
+              <div class="absolute bottom-2.5 right-2.5 bg-caramel text-white text-xs font-bold px-2.5 py-1 rounded-xl shadow-md">
+                ${itemQtyInCart} in cart
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h4 class="font-serif font-bold text-base sm:text-lg text-espresso leading-snug group-hover:text-caramel-dark transition-colors">
+                ${item.name}
+              </h4>
+              <p class="text-xs text-espresso/65 mt-1 line-clamp-2 leading-relaxed">
+                ${item.desc}
+              </p>
+            </div>
+
+            <!-- Price & Action Row -->
+            <div class="pt-3 mt-3 border-t border-espresso/10 flex items-center justify-between gap-2">
+              <div>
+                ${hasSmallLarge ? `
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-caramel-dark block">Small / Large</span>
+                  <span class="font-bold text-base text-espresso">₹${item.price} <span class="text-espresso/45 font-normal">/</span> ₹${largePrice}</span>
+                ` : `
+                  <span class="text-[10px] text-espresso/50 block">Menu Rate</span>
+                  <span class="font-bold text-lg text-espresso">₹${item.price}/-</span>
+                `}
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button onclick="quickAddItem(${item.id})" title="Quick Add to Cart"
+                  class="w-9 h-9 rounded-xl bg-latte hover:bg-caramel hover:text-white text-espresso border border-espresso/15 flex items-center justify-center transition-all active:scale-95">
+                  <i class="fa-solid fa-plus text-xs"></i>
+                </button>
+                <button onclick="openCustomizeModal(${item.id})"
+                  class="inline-flex items-center gap-1 bg-espresso hover:bg-caramel text-white text-xs font-semibold px-3 py-2.5 rounded-xl transition-all active:scale-95 shadow-xs">
+                  <span>${hasSmallLarge ? 'Size / Add' : 'Customize'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMenuGrid() {
+      const container = document.getElementById('menu-sections-container');
+      const emptyState = document.getElementById('empty-menu-state');
+      const countLabel = document.getElementById('menu-results-count');
+
+      let filtered = menuData.filter(item => {
+        const matchCat = state.selectedCategory === 'all' || item.category === state.selectedCategory;
+        const matchSearch = !state.searchQuery ||
+          item.name.toLowerCase().includes(state.searchQuery) ||
+          item.desc.toLowerCase().includes(state.searchQuery) ||
+          (item.subGroup && item.subGroup.toLowerCase().includes(state.searchQuery));
+        const matchBest = !state.onlyBestseller || item.bestseller;
+        return matchCat && matchSearch && matchBest;
+      });
+
+      if (state.sortBy === 'price-asc') {
+        filtered = [...filtered].sort((a, b) => a.price - b.price);
+      } else if (state.sortBy === 'price-desc') {
+        filtered = [...filtered].sort((a, b) => b.price - a.price);
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        if (countLabel) countLabel.textContent = '0 items found';
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      // Group items by category so ALL 16 sections & all 102 items render simultaneously
+      const activeCategories = CATEGORIES.filter(cat =>
+        state.selectedCategory === 'all' || cat.id === state.selectedCategory
+      );
+
+      let renderedSectionsHTML = [];
+      let visibleCategoriesCount = 0;
+
+      activeCategories.forEach(cat => {
+        const catItems = filtered.filter(i => i.category === cat.id);
+        if (catItems.length === 0) return;
+        visibleCategoriesCount++;
+
+        renderedSectionsHTML.push(`
+          <div id="cat-section-${cat.id}" class="scroll-mt-36">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-5 border-b-2 border-espresso/15">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-espresso text-caramel-light flex items-center justify-center text-base shadow-xs">
+                  <i class="fa-solid ${cat.icon}"></i>
+                </div>
+                <div>
+                  <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-tight">${cat.label}</h3>
+                  <p class="text-xs text-espresso/65">${cat.subtitle}</p>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-caramel/15 text-caramel-dark text-xs font-bold">
+                ${catItems.length} ${catItems.length === 1 ? 'Item' : 'Items'}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+              ${catItems.map(item => renderMenuCardHTML(item)).join('')}
+            </div>
+          </div>
+        `);
+      });
+
+      container.innerHTML = renderedSectionsHTML.join('');
+
+      if (countLabel) {
+        countLabel.textContent = `Showing all ${filtered.length} item${filtered.length === 1 ? '' : 's'} across ${visibleCategoriesCount} categor${visibleCategoriesCount === 1 ? 'y' : 'ies'}`;
+      }
+    }
+
+    function quickAddItem(itemId) {
+      const item = menuData.find(i => i.id === itemId);
+      if (!item) return;
+
+      const defaultSize = item.sizes[0] || { name: 'Regular', priceDelta: 0 };
+      const signature = `${item.id}|${defaultSize.name}|`;
+      const existing = state.cart.find(c => c.signature === signature);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          signature,
+          itemId: item.id,
+          name: item.name,
+          image: item.image,
+          size: defaultSize.name,
+          addons: [],
+          unitPrice: item.price + defaultSize.priceDelta,
+          qty: 1
+        });
+      }
+
+      persistCart();
+      renderCartUI();
+      renderMenuGrid();
+      showToast(`Added ${item.name} (${defaultSize.name}) to cart!`);
+    }
+
+    // =========================================================================
+    // 5. ITEM CUSTOMIZATION MODAL LOGIC
+    // =========================================================================
+    function openCustomizeModal(itemId) {
+      const item = menuData.find(i => i.id === itemId);
+      if (!item) return;
+
+      state.activeModalItem = item;
+      state.modalSelectedSizeIdx = 0;
+      state.modalSelectedAddons = [];
+      state.modalQty = 1;
+
+      const catObj = CATEGORIES.find(c => c.id === item.category);
+
+      document.getElementById('modal-item-img').src = item.image;
+      document.getElementById('modal-item-category').textContent = catObj ? catObj.label : 'Café Special';
+      document.getElementById('modal-item-name').textContent = item.name;
+      document.getElementById('modal-item-desc').textContent = item.desc;
+      document.getElementById('modal-qty').textContent = '1';
+
+      renderModalOptions();
+      updateModalTotalPrice();
+
+      const modal = document.getElementById('customize-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCustomizeModal() {
+      const modal = document.getElementById('customize-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.activeModalItem = null;
+    }
+
+    function renderModalOptions() {
+      const item = state.activeModalItem;
+      if (!item) return;
+
+      // Render Sizes
+      const sizesList = document.getElementById('modal-sizes-list');
+      sizesList.innerHTML = item.sizes.map((sz, idx) => {
+        const selected = state.modalSelectedSizeIdx === idx;
+        return `
+          <button type="button" onclick="selectModalSize(${idx})"
+            class="p-3 rounded-2xl border text-left transition-all ${
+              selected
+                ? 'border-espresso bg-espresso/5 ring-1 ring-espresso'
+                : 'border-espresso/15 bg-white hover:border-caramel'
+            }">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-espresso">${sz.name}</span>
+              <span class="w-4 h-4 rounded-full border flex items-center justify-center ${selected ? 'border-espresso' : 'border-espresso/30'}">
+                ${selected ? '<span class="w-2 h-2 rounded-full bg-espresso"></span>' : ''}
+              </span>
+            </div>
+            <span class="text-xs text-espresso/65 mt-1 block">
+              ${sz.priceDelta === 0 ? `₹${item.price}` : `+ ₹${sz.priceDelta}`}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      // Render Add-ons
+      const addonsWrapper = document.getElementById('modal-addons-wrapper');
+      const addonsList = document.getElementById('modal-addons-list');
+      if (!item.addons || item.addons.length === 0) {
+        addonsWrapper.classList.add('hidden');
+      } else {
+        addonsWrapper.classList.remove('hidden');
+        addonsList.innerHTML = item.addons.map((addon, idx) => {
+          const isChecked = state.modalSelectedAddons.includes(idx);
+          return `
+            <button type="button" onclick="toggleModalAddon(${idx})"
+              class="w-full p-3 rounded-xl border flex items-center justify-between text-left transition-all ${
+                isChecked
+                  ? 'border-caramel bg-caramel/10'
+                  : 'border-espresso/10 bg-white hover:border-caramel/50'
+              }">
+              <div class="flex items-center gap-2.5">
+                <span class="w-4 h-4 rounded-md border flex items-center justify-center text-[10px] ${
+                  isChecked ? 'bg-caramel border-caramel text-white' : 'border-espresso/30 bg-white'
+                }">
+                  ${isChecked ? '<i class="fa-solid fa-check"></i>' : ''}
+                </span>
+                <span class="text-xs font-semibold text-espresso">${addon.name}</span>
+              </div>
+              <span class="text-xs font-bold text-espresso/75">+ ₹${addon.price}</span>
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function selectModalSize(idx) {
+      state.modalSelectedSizeIdx = idx;
+      renderModalOptions();
+      updateModalTotalPrice();
+    }
+
+    function toggleModalAddon(idx) {
+      const pos = state.modalSelectedAddons.indexOf(idx);
+      if (pos > -1) {
+        state.modalSelectedAddons.splice(pos, 1);
+      } else {
+        state.modalSelectedAddons.push(idx);
+      }
+      renderModalOptions();
+      updateModalTotalPrice();
+    }
+
+    function changeModalQty(delta) {
+      state.modalQty = Math.max(1, Math.min(20, state.modalQty + delta));
+      document.getElementById('modal-qty').textContent = state.modalQty;
+      updateModalTotalPrice();
+    }
+
+    function calculateModalUnitPrice() {
+      const item = state.activeModalItem;
+      if (!item) return 0;
+      const sizeObj = item.sizes[state.modalSelectedSizeIdx] || { priceDelta: 0 };
+      const addonsTotal = state.modalSelectedAddons.reduce((sum, idx) => {
+        return sum + (item.addons[idx] ? item.addons[idx].price : 0);
+      }, 0);
+      return item.price + sizeObj.priceDelta + addonsTotal;
+    }
+
+    function updateModalTotalPrice() {
+      const total = calculateModalUnitPrice() * state.modalQty;
+      document.getElementById('modal-total-price').textContent = `₹${total}`;
+    }
+
+    function confirmAddToCartFromModal() {
+      const item = state.activeModalItem;
+      if (!item) return;
+
+      const sizeObj = item.sizes[state.modalSelectedSizeIdx];
+      const chosenAddons = state.modalSelectedAddons
+        .map(idx => item.addons[idx])
+        .filter(Boolean);
+
+      const unitPrice = calculateModalUnitPrice();
+      // Create unique signature key for identical item+size+addons
+      const addonNames = chosenAddons.map(a => a.name).sort();
+      const signature = `${item.id}|${sizeObj.name}|${addonNames.join(',')}`;
+
+      const existing = state.cart.find(c => c.signature === signature);
+      if (existing) {
+        existing.qty += state.modalQty;
+      } else {
+        state.cart.push({
+          signature,
+          itemId: item.id,
+          name: item.name,
+          image: item.image,
+          size: sizeObj.name,
+          addons: addonNames,
+          unitPrice,
+          qty: state.modalQty
+        });
+      }
+
+      persistCart();
+      renderCartUI();
+      renderMenuGrid();
+      closeCustomizeModal();
+      showToast(`Added ${state.modalQty}× ${item.name} to your order!`);
+    }
+
+    // =========================================================================
+    // 6. CART MANAGEMENT & DRAWER CONTROLS
+    // =========================================================================
+    function persistCart() {
+      try {
+        localStorage.setItem('auras_cafe_cart', JSON.stringify(state.cart));
+      } catch (e) {}
+    }
+
+    function updateCartItemQty(signature, delta) {
+      const idx = state.cart.findIndex(c => c.signature === signature);
+      if (idx === -1) return;
+
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+
+      persistCart();
+      renderCartUI();
+      renderMenuGrid();
+    }
+
+    function clearCart() {
+      state.cart = [];
+      persistCart();
+      renderCartUI();
+      renderMenuGrid();
+      showToast('Cart cleared');
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-drawer-backdrop');
+
+      if (open) {
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          drawer.classList.remove('translate-x-full');
+        });
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          backdrop.classList.add('hidden');
+        }, 280);
+      }
+    }
+
+    function setOrderType(type) {
+      state.orderType = type;
+      const btnDelivery = document.getElementById('order-type-delivery');
+      const btnDinein = document.getElementById('order-type-dinein');
+      const addrGroup = document.getElementById('delivery-address-group');
+      const tableGroup = document.getElementById('dinein-table-group');
+
+      if (type === 'delivery') {
+        btnDelivery.className = "py-2 px-3 rounded-lg text-xs font-bold bg-espresso text-white shadow-xs transition-all";
+        btnDinein.className = "py-2 px-3 rounded-lg text-xs font-bold text-espresso/75 hover:text-espresso transition-all";
+        addrGroup.classList.remove('hidden');
+        tableGroup.classList.add('hidden');
+      } else {
+        btnDinein.className = "py-2 px-3 rounded-lg text-xs font-bold bg-espresso text-white shadow-xs transition-all";
+        btnDelivery.className = "py-2 px-3 rounded-lg text-xs font-bold text-espresso/75 hover:text-espresso transition-all";
+        tableGroup.classList.remove('hidden');
+        addrGroup.classList.add('hidden');
+      }
+      renderCartUI();
+    }
+
+    function getBillTotals() {
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = state.cart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
+      const packaging = (subtotal > 0 && state.orderType === 'delivery') ? CAFE_INFO.packagingFee : 0;
+      const grandTotal = subtotal + packaging;
+      return { totalItems, subtotal, packaging, grandTotal };
+    }
+
+    function renderCartUI() {
+      const { totalItems, subtotal, packaging, grandTotal } = getBillTotals();
+
+      // Update Header Badge & Mobile Sticky Bar
+      document.getElementById('header-cart-count').textContent = totalItems;
+      const mobileBar = document.getElementById('mobile-floating-bar');
+      if (totalItems > 0) {
+        mobileBar.classList.remove('hidden');
+        document.getElementById('mobile-bar-count').textContent = totalItems;
+        document.getElementById('mobile-bar-total').textContent = `₹${grandTotal}`;
+      } else {
+        mobileBar.classList.add('hidden');
+      }
+
+      // Drawer Empty vs Populated Views
+      const emptyView = document.getElementById('empty-cart-view');
+      const populatedView = document.getElementById('populated-cart-view');
+      const drawerFooter = document.getElementById('cart-drawer-footer');
+
+      if (state.cart.length === 0) {
+        emptyView.classList.remove('hidden');
+        populatedView.classList.add('hidden');
+        drawerFooter.classList.add('hidden');
+        return;
+      }
+
+      emptyView.classList.add('hidden');
+      populatedView.classList.remove('hidden');
+      drawerFooter.classList.remove('hidden');
+
+      // Render Cart Rows
+      const listContainer = document.getElementById('cart-items-list');
+      listContainer.innerHTML = state.cart.map(item => `
+        <div class="bg-white p-3.5 rounded-2xl border border-espresso/10 flex items-center justify-between gap-3">
+          <div class="flex items-start gap-3 min-w-0">
+            <img src="${item.image}"
+              onerror="this.src='https://placehold.co/100x100/2C1A12/F8F3EC?text=Cafe'"
+              alt="${item.name}"
+              class="w-12 h-12 rounded-xl object-cover shrink-0" />
+            <div class="min-w-0">
+              <h5 class="font-bold text-sm text-espresso truncate">${item.name}</h5>
+              <p class="text-[11px] text-espresso/60">${item.size}</p>
+              ${item.addons.length > 0 ? `
+                <p class="text-[11px] text-caramel-dark font-medium truncate">+ ${item.addons.join(', ')}</p>
+              ` : ''}
+              <p class="text-xs font-bold text-espresso mt-1">₹${item.unitPrice * item.qty}</p>
+            </div>
+          </div>
+
+          <!-- Quantity Stepper -->
+          <div class="flex items-center bg-latte rounded-xl border border-espresso/15 shrink-0">
+            <button onclick="updateCartItemQty('${item.signature.replace(/'/g, "\\'")}', -1)"
+              class="w-7 h-7 flex items-center justify-center text-espresso font-bold hover:bg-white rounded-l-xl transition-colors">-</button>
+            <span class="w-6 text-center text-xs font-bold text-espresso">${item.qty}</span>
+            <button onclick="updateCartItemQty('${item.signature.replace(/'/g, "\\'")}', 1)"
+              class="w-7 h-7 flex items-center justify-center text-espresso font-bold hover:bg-white rounded-r-xl transition-colors">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      // Update Totals
+      document.getElementById('bill-subtotal').textContent = `₹${subtotal}`;
+      document.getElementById('bill-packaging').textContent = packaging > 0 ? `₹${packaging}` : '₹0 (Dine-In)';
+      document.getElementById('bill-grand-total').textContent = `₹${grandTotal}`;
+      document.getElementById('checkout-btn-amount').textContent = `₹${grandTotal}`;
+    }
+
+    // =========================================================================
+    // 7. WHATSAPP E-COMMERCE CHECKOUT & RECEIPT GENERATOR
+    // =========================================================================
+    function placeWhatsAppOrder() {
+      if (state.cart.length === 0) {
+        showToast('Your cart is empty!', 'error');
+        return;
+      }
+
+      const custName = document.getElementById('cust-name').value.trim();
+      const custPhone = document.getElementById('cust-phone').value.trim();
+      const custAddress = document.getElementById('cust-address').value.trim();
+      const custTable = document.getElementById('cust-table').value.trim();
+      const custPayment = document.getElementById('cust-payment').value;
+      const custNotes = document.getElementById('cust-notes').value.trim();
+
+      if (!custName) {
+        showToast('Please enter your Name to place the order.', 'error');
+        document.getElementById('cust-name').focus();
+        return;
+      }
+      if (!custPhone || custPhone.replace(/\D/g, '').length < 10) {
+        showToast('Please enter a valid 10-digit Mobile Number.', 'error');
+        document.getElementById('cust-phone').focus();
+        return;
+      }
+      if (state.orderType === 'delivery' && !custAddress) {
+        showToast('Please enter your Delivery Address in Muzaffarnagar.', 'error');
+        document.getElementById('cust-address').focus();
+        return;
+      }
+
+      const { subtotal, packaging, grandTotal } = getBillTotals();
+      const orderId = 'AURA-' + Math.floor(1000 + Math.random() * 9000);
+      const timestamp = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+      // Build formatted WhatsApp Message
+      let lines = [];
+      lines.push(`☕ *NEW ORDER — ${CAFE_INFO.name}*`);
+      lines.push(`📍 _Gandhi Colony, Muzaffarnagar_`);
+      lines.push(`🧾 *Order ID:* #${orderId} (${timestamp})`);
+      lines.push(`--------------------------------`);
+      lines.push(`👤 *Customer:* ${custName}`);
+      lines.push(`📞 *Phone:* ${custPhone}`);
+
+      if (state.orderType === 'delivery') {
+        lines.push(`🛵 *Order Type:* Home Delivery`);
+        lines.push(`🏠 *Address:* ${custAddress}`);
+      } else {
+        lines.push(`🍽️ *Order Type:* Dine-In / Takeaway`);
+        if (custTable) lines.push(`🪑 *Table / Pickup:* ${custTable}`);
+      }
+
+      lines.push(`💳 *Payment:* ${custPayment}`);
+      lines.push(`--------------------------------`);
+      lines.push(`🛒 *ORDER ITEMS:*`);
+
+      state.cart.forEach((item, index) => {
+        const addonText = item.addons.length > 0 ? ` [+ ${item.addons.join(', ')}]` : '';
+        lines.push(`${index + 1}. *${item.name}* (${item.size})${addonText}`);
+        lines.push(`   Qty: ${item.qty} × ₹${item.unitPrice} = *₹${item.qty * item.unitPrice}*`);
+      });
+
+      lines.push(`--------------------------------`);
+      lines.push(`Subtotal: ₹${subtotal}`);
+      if (packaging > 0) {
+        lines.push(`Packaging Fee: ₹${packaging}`);
+      }
+      lines.push(`💰 *GRAND TOTAL: ₹${grandTotal}*`);
+
+      if (custNotes) {
+        lines.push(`📝 *Note:* ${custNotes}`);
+      }
+
+      lines.push(`--------------------------------`);
+      lines.push(`Please confirm my order! 🙏`);
+
+      const encodedMessage = encodeURIComponent(lines.join('\n'));
+      const cleanWa = state.waNumber.replace(/\D/g, '');
+      const waUrl = `https://wa.me/${cleanWa}?text=${encodedMessage}`;
+
+      showToast('Redirecting to WhatsApp with your order receipt...');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function openQuickWhatsAppChat() {
+      const cleanWa = state.waNumber.replace(/\D/g, '');
+      const msg = encodeURIComponent(
+        `Hi *AURA'S COFFEE CAFE* (Gandhi Colony, Muzaffarnagar)! ☕\nI'd like to inquire about today's menu / table availability.`
+      );
+      window.open(`https://wa.me/${cleanWa}?text=${msg}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // 8. OWNER WHATSAPP NUMBER SETTINGS & TOAST FEEDBACK
+    // =========================================================================
+    function openSettingsModal() {
+      document.getElementById('settings-wa-number').value = state.waNumber;
+      const modal = document.getElementById('settings-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settings-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveWhatsAppSettings() {
+      const raw = document.getElementById('settings-wa-number').value.replace(/\D/g, '');
+      if (raw.length < 10) {
+        showToast('Please enter a valid phone number with country code (e.g., 919917979900).', 'error');
+        return;
+      }
+      state.waNumber = raw;
+      localStorage.setItem('auras_cafe_wa_number', raw);
+      updateDisplayedCafePhone();
+      closeSettingsModal();
+      showToast('WhatsApp Business number updated!');
+    }
+
+    // =========================================================================
+    // 9. ADMIN MENU MANAGER (ADD ITEMS & EDIT RATES)
+    // =========================================================================
+    function openMenuManagerModal() {
+      renderBrandLogos();
+      const catSelect = document.getElementById('new-item-category');
+      catSelect.innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.label}</option>`).join('');
+      document.getElementById('manager-search-input').value = '';
+      renderManagerItemsList('');
+      const modal = document.getElementById('menu-manager-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMenuManagerModal() {
+      const modal = document.getElementById('menu-manager-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderManagerItemsList(query) {
+      const list = document.getElementById('manager-items-list');
+      const q = (query || '').trim().toLowerCase();
+      const items = menuData.filter(i => !q || i.name.toLowerCase().includes(q));
+
+      list.innerHTML = items.map(item => `
+        <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0">
+            <p class="font-bold text-espresso truncate">${item.name}</p>
+            <p class="text-[11px] text-espresso/55">${CATEGORIES.find(c => c.id === item.category)?.label || item.category}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="text-espresso/60">₹</span>
+            <input type="number" value="${item.price}" onchange="updateItemRate(${item.id}, this.value)"
+              class="w-16 px-2 py-1 rounded-lg border border-espresso/20 bg-latte/50 font-bold text-espresso text-right" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateItemRate(itemId, newPriceRaw) {
+      const newPrice = parseInt(newPriceRaw, 10);
+      if (isNaN(newPrice) || newPrice <= 0) return;
+      const item = menuData.find(i => i.id === itemId);
+      if (!item) return;
+      item.price = newPrice;
+      localStorage.setItem('auras_cafe_custom_menu_v1', JSON.stringify(menuData));
+      renderMenuGrid();
+      showToast(`Updated ${item.name} rate to ₹${newPrice}`);
+    }
+
+    function addNewMenuItem() {
+      const name = document.getElementById('new-item-name').value.trim();
+      const category = document.getElementById('new-item-category').value;
+      const price = parseInt(document.getElementById('new-item-price').value, 10);
+      const largePrice = parseInt(document.getElementById('new-item-large-price').value, 10);
+      const desc = document.getElementById('new-item-desc').value.trim() || "Freshly prepared specialty from Aura's Coffee Café.";
+      const bestseller = document.getElementById('new-item-bestseller').checked;
+
+      if (!name || isNaN(price) || price <= 0) {
+        showToast('Please enter a valid item name and rate (₹).', 'error');
+        return;
+      }
+
+      const sizes = (!isNaN(largePrice) && largePrice > price)
+        ? [{ name: 'Small', priceDelta: 0 }, { name: 'Large', priceDelta: largePrice - price }]
+        : [{ name: 'Regular', priceDelta: 0 }];
+
+      const isBev = ['cold-coffee', 'shakes', 'mocktails', 'tea-chai'].includes(category);
+      const newItem = {
+        id: Date.now(),
+        name,
+        category,
+        price,
+        veg: true,
+        bestseller,
+        desc,
+        image: isBev ? IMG.coldCoffee : IMG.pizzaSupreme,
+        sizes,
+        addons: isBev ? BEVERAGE_ADDONS : STANDARD_FOOD_ADDONS
+      };
+
+      menuData.unshift(newItem);
+      localStorage.setItem('auras_cafe_custom_menu_v1', JSON.stringify(menuData));
+
+      document.getElementById('new-item-name').value = '';
+      document.getElementById('new-item-price').value = '';
+      document.getElementById('new-item-large-price').value = '';
+      document.getElementById('new-item-desc').value = '';
+      document.getElementById('new-item-bestseller').checked = false;
+
+      renderCategoryTabs();
+      renderMenuGrid();
+      renderManagerItemsList(document.getElementById('manager-search-input').value);
+      showToast(`Added "${name}" to ${category}!`);
+    }
+
+    function resetToOfficialMenu() {
+      menuData = [...MENU_ITEMS];
+      localStorage.removeItem('auras_cafe_custom_menu_v1');
+      renderCategoryTabs();
+      renderMenuGrid();
+      renderManagerItemsList('');
+      showToast('Restored official 102-item menu!');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const isError = type === 'error';
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-lg text-xs font-semibold text-white animate-fade-up ${
+        isError ? 'bg-red-600' : 'bg-espresso border border-caramel/40'
+      }`;
+      toast.innerHTML = `
+        <i class="fa-solid ${isError ? 'fa-circle-exclamation' : 'fa-circle-check text-caramel-light'} text-sm"></i>
+        <span>${message}</span>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
